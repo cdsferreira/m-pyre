@@ -28,7 +28,7 @@ ROLE = {0: 0.0, 1: -1.0, 2: 0.0, 3: 0.0, 4: 0.0}   # bass, chords held (pads, or
 SKIP = {"GM KIT"}
 # M-PYRE: the sound pack's parts where a rock mix wants them against the drums (the kit's peaks sit at the master
 # limiter: dense, driven guitars and the bass at the common level would bury it), dB under the target
-MIX = {"CRUNCH GTR": -6, "HI-GAIN": -6, "DJENT GTR": -6, "PALM MUTE": -6, "CLEAN GTR": -3, "LEAD GTR": -4,
+MIX = {"PLEXI GTR": -6, "HI-GAIN": -6, "FUZZ GTR": -6, "PALM MUTE": -6, "CLEAN GTR": -3, "LEAD GTR": -4,
        "PICK BASS": -10, "DRIVE BASS": -9, "HEAVY BASS": -9, "MOOG FUZZ": -3}                              # (the drum map on a synth track: as it is)
 
 

@@ -693,7 +693,7 @@ UI_SMALL static void select_engine(uint32_t e)
 enum { BK_GTR, BK_BASS, BK_KEYS, BK_STR, BK_SYN, BK_HYB, BK_MALL, BK_RETR };
 static const char *const BANK_KIND[] = {"GTR", "BASS", "KEYS", "STR", "SYN", "HYBR", "MALL", "RETR"};
 static const struct { uint8_t kind, e; const char *name; } BANK[] = {
-    {BK_GTR, 4, "CLEAN GTR"}, {BK_GTR, 4, "CRUNCH GTR"}, {BK_GTR, 4, "HI-GAIN"}, {BK_GTR, 4, "DJENT GTR"},
+    {BK_GTR, 4, "CLEAN GTR"}, {BK_GTR, 4, "PLEXI GTR"}, {BK_GTR, 4, "HI-GAIN"}, {BK_GTR, 4, "FUZZ GTR"},
     {BK_GTR, 4, "LEAD GTR"}, {BK_GTR, 4, "PALM MUTE"}, {BK_GTR, 4, "DI GUITAR"}, {BK_BASS, 4, "PICK BASS"},
     {BK_BASS, 4, "DRIVE BASS"}, {BK_BASS, 4, "HEAVY BASS"}, {BK_BASS, 0, "MONO BASS"}, {BK_BASS, 0, "SUB BASS"},
     {BK_BASS, 6, "FAT BASS"}, {BK_BASS, 0, "REESE"}, {BK_BASS, 0, "SAW BASS"}, {BK_BASS, 0, "ACID 303"},

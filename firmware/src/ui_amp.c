@@ -5,7 +5,7 @@
  * GAIN BASS MID TREB on its panel as rings of fire LEDs. KNOB 1..4 turn the top row on AMP, the amp's knobs on AMP 2
  * (the row they turn is lit). Drawn on the screen's canvas in two strips (it holds 124 rows), only when it changed.
  *   CLEAN  tweed: a lacquered twill, oxblood linen with gold stripes, a chrome plate, a script
- *   CRNCH  black levant, a black basketweave with a gold thread, a brushed gold panel, a white script
+ *   PLEXI  black levant, a black basketweave with a gold thread, a brushed gold panel, a white script
  *   HIGH   black, a diamond-plate front with its screws, a black panel, chrome block letters on a plate
  *   LEAD   oxblood, a wine grille, a mirror-chrome panel, italic letters in gold and fire
  *   BASS               the bass amp: black, a ribbed grille, a blue-grey panel

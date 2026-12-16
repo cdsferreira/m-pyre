@@ -75,10 +75,10 @@ EXTRA_PRESETS = [
     # no reverb, no delay - the player adds them). The rhythm guitar an octave down (the keys F3 .. F5 play F2 .. F4:
     # the low strings), the lead where the keys are, the bass an octave under the guitar (TRN -24)
     ("GUITAR", "CLEAN GTR", [0, 0, 0, 1, 127, 0, 0, 0], (0, 127, 127, 30), 0, (0, 22, 0, 0), ("P_AMP", 1, "P_AGAIN", 64, "P_TRANS", -12)),
-    ("GUITAR", "CRUNCH GTR", [0, 0, 0, 1, 127, 0, 0, 0], (0, 127, 127, 22), 0, (0, 0, 0, 0), ("P_AMP", 2, "P_AGAIN", 80, "P_TRANS", -12)),
+    ("GUITAR", "PLEXI GTR", [0, 0, 0, 1, 127, 0, 0, 0], (0, 127, 127, 30), 0, (0, 22, 0, 0), ("P_AMP", 2, "P_AGAIN", 80, "P_TRANS", -12)),
     ("GUITAR", "HI-GAIN", [0, 0, 0, 1, 127, 0, 0, 0], (0, 127, 127, 18), 0, (0, 0, 0, 0), ("P_AMP", 3, "P_AGAIN", 80, "P_TRANS", -12)),
-    ("GUITAR", "DJENT GTR", [0, 0, 0, 1, 127, 0, 0, 0], (0, 127, 127, 12), 0, (0, 0, 0, 0),
-     ("P_AMP", 3, "P_AGAIN", 108, "P_AMID", 50, "P_APRES", 80, "P_TRANS", -12)),
+    ("GUITAR", "FUZZ GTR", [0, 0, 0, 1, 127, 0, 0, 0], (0, 127, 127, 30), 0, (0, 22, 0, 0),
+     ("P_AMP", 2, "P_AGAIN", 56, "P_PEDAL", 6, "P_TRANS", -12)),
     # (the lead: a delay and a little room on it - a lead is never dry -, the mids up and the fizz down, the vibrato
     # lighter, and the note let go of as a finger lifts, ~40 ms)
     ("GUITAR", "LEAD GTR", [0, 0, 0, 1, 127, 0, 0, 0], (0, 127, 127, 52), 1, (0, 0, 34, 26),
@@ -95,6 +95,9 @@ EXTRA_PRESETS = [
     ("BASSL", "HEAVY BASS", [0, 0, 0, 1, 127, 0, 0, 0], (0, 120, 30, 34), 1, (0, 0, 0, 0),
      ("P_AMP", 5, "P_TRANS", -24, "P_AGAIN", 104, "P_ATREB", 88)),
 ]
+
+# M-PYRE's kit without a china (a sixties kit has none; 15 KB of flash): its lane plays Crash 2, 3 semitones lower
+KIT_ALIAS = {52: (57, 48)}        # lane note: (the note whose recording it plays, 1/16 semitones down)
 
 KIT_BASE = 53                     # F3, the lowest FM-1 key
 
@@ -394,13 +397,18 @@ class Builder:
         import struct as st_
         zs = json.loads(MPYRE.read_text())[name]
         entries = []
+        src = {z["root"]: z for z in zs}
         for z in zs:
+            tune = 0
+            if kind == "kit" and z["root"] in KIT_ALIAS:    # another sound's recording, retuned: no flash of its own
+                a, tune = KIT_ALIAS[z["root"]]
+                z = dict(src[a], root=z["root"], lo=z["lo"])
             raw = base64.b64decode(z["pcm"])
             smp = list(st_.unpack(f"<{len(raw) // 2}h", raw))
             ls, le = z["loop"] if z["loop"] else (len(smp), len(smp))
             off, st = self.add(smp, ls)
             entries.append(dict(off=off, n=len(smp), ls=ls, le=le, looped=bool(z["loop"]), sr=TR, deemph=z["deemph"],
-                                root16=z["root"] * 16, pred=st[0], idx=st[1], key=z["lo"] if kind == "kit" else None))
+                                root16=z["root"] * 16 + tune, pred=st[0], idx=st[1], key=z["lo"] if kind == "kit" else None))
         self.add_set(name, kind, entries)
 
     def cc0_set(self, name, kind):

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- **Two pedals:** ROUND, a sixties two-transistor fuzz that cleans up with VOL or a soft touch, and OCTFZ, an octave-up
+  fuzz (each note with its own octave, then driven: notes ringing together stay clear; it takes two voices a note).
+- **VIBE and VIBR** (MOD): a photocell modulator, four all-pass stages far apart and a lopsided lamp; VIBR its vibrato.
+- **PLEXI** replaces the CRNCH amp: the CLEAN amp's tone and cabinet pushed into a warm breakup; GAIN down, VOL down or
+  a soft touch cleans it up. Projects that used CRNCH play it.
+- **Sounds:** PLEXI GTR and FUZZ GTR in the places of CRUNCH GTR and DJENT GTR.
+- **Fixed:** the OCT pedal switched while a key was down left its octave sounding.
+- **The china is gone** from the HEAVY KIT (15 KB of flash): its lane is CRASH 3, Crash 2 three semitones lower.
+
 ## M-PYRE 1.0.3
 
 - **Newer FM-1s supported:** units sold since autumn 2026 (mostly via AliExpress) have a different flash chip

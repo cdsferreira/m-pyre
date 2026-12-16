@@ -35,7 +35,7 @@ def rep(s, k):
 SONGS = [
     dict(name="HIGHWAY", style="Hard Rock", bpm=126, kit=0, dly=None, rev=(2, 60, 70),
          tracks=[
-             dict(preset="CRUNCH GTR", set={"P_CHORD": 2, "P_SGATE": 112, "P_REV": 20},
+             dict(preset="PLEXI GTR", set={"P_CHORD": 2, "P_SGATE": 112, "P_REV": 20},
                   steps=bars("A2 - - - . . A2 - G2 - - - D3 - - -", "A2 - - - . . A2 - G2 - D3 - - - . .",
                              "A2 - - - . . A2 - G2 - - - D3 - - -", "E2 - - - - - . . E2 - E2 - E2 - E2 -")),
              dict(preset="LEAD GTR", set={"P_REV": 30},
@@ -62,7 +62,7 @@ SONGS = [
                 "C": "x......." * 4}),
     dict(name="DESERT SUN", style="Stoner Rock", bpm=84, kit=0, dly=None, rev=(3, 70, 50),
          tracks=[
-             dict(preset="CRUNCH GTR", set={"P_CHORD": 1, "P_PEDAL": 4, "P_PDRV": 96, "P_TONE": 50, "P_REV": 25},
+             dict(preset="PLEXI GTR", set={"P_CHORD": 1, "P_PEDAL": 4, "P_PDRV": 96, "P_TONE": 50, "P_REV": 25},
                   steps=bars("D2 - - - D2 - F2 - G2 - - - F2 - D2 -", "C2 - - - C2 - D#2 - D2 - - - - - . .",
                              "D2 - - - D2 - F2 - G2 - - - F2 - D2 -", "A#1 - - - A#1 - C2 - D2 - - - - - - -")),
              dict(preset="LEAD GTR", set={"P_REV": 40, "P_VIB": 50},
@@ -108,7 +108,7 @@ SONGS = [
                 "H": "x...x...x...x..." * 4, "C": "x..............." * 4}),
     dict(name="FRACTAL", style="Djent / Metalcore", bpm=132, kit=0, dly=(7, 50, 50), rev=(5, 90, 60),
          tracks=[
-             dict(preset="DJENT GTR", set={"P_CHORD": 1, "P_SGATE": 90},
+             dict(preset="HI-GAIN", set={"P_CHORD": 1, "P_SGATE": 90},
                   steps=bars("pA1 . . pA1 . . pA1 . pA1 pA1 . . pA1 . . .", "pA1 . pA1 . . pA1 . . C2! - - - A#1! - - -",
                              "pA1 . . pA1 . . pA1 . pA1 pA1 . . pA1 . . .", "pA1 pA1 . pA1 pA1 . pA1 pA1 D2! - - - C2! - - -")),
              dict(preset="CLEAN GTR", set={"P_ITYPE": 3, "P_IMIX": 70, "P_DLY": 40, "P_REV": 50, "P_TRANS": 0, "P_LEVEL": 90},

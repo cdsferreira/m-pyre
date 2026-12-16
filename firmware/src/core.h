@@ -136,6 +136,7 @@ typedef struct {
     int32_t s[8];                /* engine state (filters, envs) */
     uint32_t age;
     uint16_t vt;                 /* M-PYRE: blocks since the note began (the vibrato comes in late) */
+    uint8_t oct;                 /* an octave pedal's extra voice (OCT, OCTFZ): the key it belongs to + 1, 0 = a note played */
 } voice_t;
 
 typedef struct {                 /* per-voice control-rate modulation, computed in voice.c */

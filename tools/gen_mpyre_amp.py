@@ -56,6 +56,10 @@ def biquad(kind, f0, fs, q=0.707, gain_db=0.0):
 
 NONE = [Q30, 0, 0, 0, 0]                                # a pass-through biquad
 
+# what LEAD's short full-rate cabinet lost, fitted back (PLEXI plays through it too)
+LEAD_EQ = [biquad("peak", 158.59, FS, 0.84, 8.74), biquad("peak", 540.48, FS, 3.0, -7.16), biquad("peak", 1402.09, FS, 0.53, -4.61),
+           biquad("peak", 4362.85, FS, 1.17, 1.28), biquad("highshelf", 8218.14, FS, 0.57, 9.49)]
+
 # the amps (as tested in the A/B renders, tools: scripts amp.py / amp_ir.py of the design): per model
 #   pre[3]   biquads at 44.1 kHz before the gain stages (hiss cut, tightening high-pass, mid boost)
 #   g1, b1   stage 1: gain (x 1/16) and bias (Q15) into tanh, at 88.2 kHz
@@ -67,10 +71,12 @@ AMPS = [
     dict(name="CLEAN", pre=[NONE, NONE, NONE], g1=24, b1=0, mid=[NONE, NONE, NONE], g2=0, g3=0,
          post=[biquad("lowshelf", 150, FS, 0.7, 2), biquad("peak", 500, FS, 0.8, -3), biquad("highshelf", 2500, FS, 0.7, 3)],
          cab=0),
-    dict(name="CRUNCH", pre=[biquad("hp", 90, FS, 0.7), biquad("peak", 900, FS, 0.9, 5), biquad("lp", 6000, FS, 0.7)], g1=224, b1=3932,
-         mid=[biquad("lp", 9000, 2 * FS), biquad("hp", 40, 2 * FS), NONE], g2=40, g3=0,
-         post=[biquad("lowshelf", 120, FS, 0.7, 3), biquad("peak", 1000, FS, 0.8, 2), biquad("highshelf", 2200, FS, 0.7, 5)],
-         cab=1),
+    # PLEXI: the CLEAN amp's own tone (its voicing, its cabinet) pushed into breakup: one soft, slightly lopsided stage,
+    # the lows kept out of the clipping (chords stay clear) and given back after it
+    dict(name="PLEXI", pre=[biquad("lowshelf", 220, FS, 0.7, -5), biquad("highshelf", 1800, FS, 0.7, 4), NONE], g1=220, b1=2600,
+         mid=[NONE, NONE, NONE], g2=0, g3=0,
+         post=[biquad("lowshelf", 200, FS, 0.7, 5), biquad("peak", 500, FS, 0.8, -3), biquad("highshelf", 2500, FS, 0.7, 1)],
+         cab=0),
     # M-PYRE 1.0: HI-GAIN and LEAD fitted to History Of Sky's own guitar (Soundcheck_Riff / _Lead: the band's DI and the
     # same DI through their amp and IR 3 / IR 4) - the DI through these stages, frame by frame, as the recording: a hotter
     # first stage, a tighter low cut (~200 / 245 Hz), the mids pushed at ~1.3 kHz before the clipping, the highs kept
@@ -86,8 +92,7 @@ AMPS = [
     dict(name="LEAD", pre=[biquad("lp", 13203, FS, 0.7), biquad("hp", 244, FS, 0.7), biquad("peak", 1396, FS, 0.8, 12.92)],
          g1=815, b1=3764, mid=[biquad("hp", 60, 2 * FS), biquad("lp", 5804, 2 * FS), biquad("lp", 6384, 2 * FS)], g2=55, g3=59,
          post=[biquad("hp", 70, FS, 0.7), biquad("peak", 80, FS, 0.9, 6.96), biquad("peak", 200, FS, 0.9, -2.44)],
-         eq=[biquad("peak", 158.59, FS, 0.84, 8.74), biquad("peak", 540.48, FS, 3.0, -7.16), biquad("peak", 1402.09, FS, 0.53, -4.61),
-             biquad("peak", 4362.85, FS, 1.17, 1.28), biquad("highshelf", 8218.14, FS, 0.57, 9.49)],
+         eq=LEAD_EQ,
          cab=3, full=1),
 ]
 # the knobs' bands (parallel: y = x + gain * band(x)): BASS, MID, TREBLE, PRESENCE
@@ -121,6 +126,7 @@ PRE_BQ = {
     "TN_BITE": biquad("bp", 1800, FS, 1.0), "TN_TREB": biquad("hp", 3000, FS, 0.6),
     "PD_BOOST": biquad("hp", 700, FS, 0.6), "PD_ODHP": biquad("hp", 720, FS, 0.6), "PD_ODLP": biquad("lp", 4000, FS, 0.7),
     "PD_DSHP": biquad("hp", 60, FS, 0.7), "PD_DSLP": biquad("lp", 3500, FS, 0.7),
+    "PD_RDLO": biquad("lowshelf", 250, FS, 0.7, -4), "PD_RDPU": biquad("peak", 2400, FS, 0.6, 5),   # ROUND: in front of the clip
     "PD_FZLP": biquad("lp", 1000, FS, 0.5), "PD_FZHP": biquad("hp", 1000, FS, 0.5), "PD_FZAA": biquad("lp", 6000, FS, 0.7),
 }
 CAB_FILES = ["Clean_Amp_IR.wav", "Crunch_Amp_IR.wav", "High_Gain_Amp_IR.wav", "Lead_Amp_IR.wav"]

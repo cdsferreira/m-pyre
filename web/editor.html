@@ -1362,7 +1362,7 @@ const F = { INT: 0, PCT: 1, BIPCT: 2, TIME: 3, LFOHZ: 4, CUTOFF: 5, DB: 6, SEMI:
 /* v5 (SLOOP 2.0): the drum track's 16 sounds (firmware drums.c LANE_NOTE / LANE_NAME), one per white key
    F3..G5; a hit has a level (NORM, GHOST, SOFT, HARD: OCT- / OCT+ held on the device) and a ratchet x1..x4 */
 const DRUM_LANES = [[36, "KICK"], [38, "SNARE"], [40, "GHOST"], [42, "HAT"], [46, "OPEN HAT"], [44, "PEDAL"], [51, "RIDE"], [53, "BELL"],
-  [48, "HI TOM"], [47, "MID TOM"], [43, "FLOOR"], [49, "CRASH"], [57, "CRASH 2"], [52, "CHINA"], [84, "REV CRASH"], [83, "DROP"]];   /* (needs M-PYRE) */
+  [48, "HI TOM"], [47, "MID TOM"], [43, "FLOOR"], [49, "CRASH"], [57, "CRASH 2"], [52, "CRASH 3"], [84, "REV CRASH"], [83, "DROP"]];   /* (needs M-PYRE) */
 const LV_NAMES = ["NORM", "GHOST", "SOFT", "HARD"];
 const LV_ORDER = [1, 2, 0, 3];                       /* by loudness: GHOST SOFT NORM HARD (as the device's LEVEL knob) */
 /* an empty drum step: no lane on */
@@ -2963,15 +2963,15 @@ function makeMockDevice(opt = {}) {
     E("CHORD", ["OFF", "PW", "PW+", "OCT", "TERZ", "TRIAD", "7TH", "9TH", "SUS4"], 0),
     D("FILT", F.FILT, -64, 63, 0), D("STRUM", F.INT, -60, 60, 0), E("VLEAD", NONOFF, 0),
     /* SLOOP 2.6 (after Felucca 1.4 / 1.5): INSERT, ANALOG's filter TYPE, ENV SYNC, LFO 2 */
-    E("MOD", ["OFF", "PHASR", "FLANG", "CHOR", "TREM"], 0),   /* (M-PYRE: modulation only) */
+    E("MOD", ["OFF", "PHASR", "FLANG", "CHOR", "TREM", "VIBE", "VIBR"], 0),   /* (M-PYRE: modulation only) */
     D("INS A", F.PCT, 0, 127, 64), D("INS B", F.PCT, 0, 127, 96), D("INS C", F.PCT, 0, 127, 96), D("MIX", F.PCT, 0, 127, 127),
     E("TYPE", ["LP", "BP", "HP"], 0), E("ESYNC", NONOFF, 0),
     E("SYNC", ["OFF", "4BAR", "2BAR", "1BAR", "1/2", "1/4", "1/8", "8T", "1/16", "16T", "1/32"], 0),
     E("TRIG", ["NOTE", "FREE"], 0), E("POL", ["BI", "UNI"], 0),
     /* M-PYRE (amp.c, voice.c): the amp, its cabinet, the pedals, the octaver, the live controls (P_AMP 63 .. P_WAH 82) */
-    E("AMP", ["OFF", "CLEAN", "CRNCH", "HIGH", "LEAD", "BASS"], 0), D("GAIN", F.PCT, 0, 127, 64),
+    E("AMP", ["OFF", "CLEAN", "PLEXI", "HIGH", "LEAD", "BASS"], 0), D("GAIN", F.PCT, 0, 127, 64),
     D("BASS", F.CTR, 0, 127, 64), D("MID", F.CTR, 0, 127, 64), D("TREB", F.CTR, 0, 127, 64), D("PRES", F.CTR, 0, 127, 64),
-    E("CAB", ["AUTO", "CLEAN", "CRNCH", "HIGH", "LEAD", "BASS", "OFF"], 0), E("PEDAL", ["OFF", "BOOST", "OD", "DIST", "FUZZ", "OCT"], 0),
+    E("CAB", ["AUTO", "CLEAN", "CRNCH", "HIGH", "LEAD", "BASS", "OFF"], 0), E("PEDAL", ["OFF", "BOOST", "OD", "DIST", "FUZZ", "OCT", "ROUND", "OCTFZ"], 0),
     D("DRIVE", F.PCT, 0, 127, 64), D("COMP", F.OFFPCT, 0, 127, 0), D("OCT", F.OCTST, 0, 48, 24), D("LEVEL", F.CTR, 0, 127, 64),
     E("PALM", NONOFF, 0), D("BEND", F.BEND, 0, 127, 0), D("VIB", F.OFFPCT, 0, 127, 0), D("LEGATO", F.OFFPCT, 0, 127, 0),
     D("WHAMMY", F.WHAM, 0, 127, 64), D("TONE", F.CTR, 0, 127, 64), D("VOL", F.PCT, 0, 127, 127), D("WAH", F.OFFPCT, 0, 127, 0),

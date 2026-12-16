@@ -50,15 +50,15 @@ int main(int argc, char **argv)
             snprintf(nm, sizeof nm, "mp-amp-%u", g); ppm(nm);
         }
         ui.page = (uint8_t)pp; ui.force = 1; frames(3); ppm("mp-pedal");
-        for (g = 0; g <= 5u; g++) {                    /* the pedals: OFF BOOST OD DIST FUZZ OCT */
-            TSEL->p[P_PEDAL] = (int16_t)g; TSEL->p[P_PDRV] = (int16_t)(30 + g * 15);
+        for (g = 0; g <= 7u; g++) {                    /* the pedals: OFF BOOST OD DIST FUZZ OCT ROUND OCTFZ */
+            TSEL->p[P_PEDAL] = (int16_t)g; TSEL->p[P_PDRV] = (int16_t)(30 + g * 12);
             ui.page = (uint8_t)pp; ui.force = 1; frames(3);
             snprintf(nm, sizeof nm, "mp-ped-%u", g); ppm(nm);
         }
         TSEL->p[P_PEDAL] = 0;
         for (i = 0; i < NPAGES; i++)                   /* MOD (each kind), DELAY, REVERB */
             if (PAGES[i].fam == FAM_FX && !strcmp(PAGES[i].title, "MOD")) {
-                for (g = 1; g <= 4u; g++) {
+                for (g = 1; g < IT_N; g++) {
                     TSEL->p[P_ITYPE] = (int16_t)g;
                     ui.page = (uint8_t)i; ui.force = 1; frames(3);
                     snprintf(nm, sizeof nm, "mp-mod-%u", g); ppm(nm);

@@ -65,7 +65,7 @@ PRESETS lists the sounds by group:
 
 | Group | Sounds |
 | --- | --- |
-| GTR | CLEAN GTR, CRUNCH GTR, HI-GAIN, DJENT GTR, LEAD GTR, PALM MUTE, DI GUITAR |
+| GTR | CLEAN GTR, PLEXI GTR, HI-GAIN, FUZZ GTR, LEAD GTR, PALM MUTE, DI GUITAR |
 | BASS | PICK BASS, DRIVE BASS, HEAVY BASS, and synth basses (MONO, SUB, FAT, REESE, SAW, ACID 303, FM BASS …) |
 | KEYS | grand piano, Rhodes, Wurli, Clav, organs (ROCK ORGAN, DIRTY B3), MELLOTRON |
 | STR | strings and pads |
@@ -87,17 +87,17 @@ On a guitar or bass track with an amp on, **EDIT** opens the amp. **SELECT** swi
 
 | Knob | |
 | --- | --- |
-| AMP | OFF, CLEAN, CRNCH, HIGH, LEAD, BASS |
+| AMP | OFF, CLEAN, PLEXI, HIGH, LEAD, BASS |
 | CAB | the cabinet: AUTO (the amp's own), CLEAN, CRNCH, HIGH, LEAD, BASS, OFF |
 | PRES | presence: the top end after the amp |
 | COMP | a compressor before the amp (OFF to 100 %) |
 
 **AMP 2** (the amp's panel): **GAIN**, **BASS**, **MID**, **TREB**.
 
-Each amp is drawn as its own: CLEAN a tweed combo, CRNCH black and gold, HIGH diamond plate, LEAD and BASS their own
+Each amp is drawn as its own: CLEAN a tweed combo, PLEXI black and gold, HIGH diamond plate, LEAD and BASS their own
 heads. The cabinets are History Of Sky's impulse responses.
 
-With **CLEAN**, **CRNCH** and **HIGH** the guitar is doubled: the left channel plays as it is, the right a second take
+With **CLEAN**, **PLEXI** and **HIGH** the guitar is doubled: the left channel plays as it is, the right a second take
 a few milliseconds later, its timing drifting slightly. LEAD and BASS stay in the middle. **GTR DOUBLE** in the menu
 (SEQ, ON by default) switches the doubling off for every track: the guitars then play once, in the middle.
 
@@ -124,7 +124,7 @@ the effect.
 
 ### FX 2/5: PEDAL
 
-**PEDAL** picks the pedal: OFF, BOOST, OD, DIST, FUZZ, OCT.
+**PEDAL** picks the pedal: OFF, BOOST, OD, DIST, FUZZ, OCT, ROUND, OCTFZ.
 
 - BOOST and OD: **DRIVE**, **TONE**, **LEVEL**. DIST: **DIST**, **TONE**, **LEVEL**. FUZZ: **FUZZ**, **TONE**,
   **LEVEL**.
@@ -132,7 +132,11 @@ the effect.
 
 ### FX 3/5: MOD
 
-**MOD** picks the effect: OFF, PHASR, FLANG, CHOR, TREM. Then **RATE**, **DEPTH**, **MIX**.
+- ROUND, a sixties fuzz: **FUZZ**, **TONE**, **LEVEL**. It cleans up when you turn VOL down or play softly.
+- OCTFZ, an octave-up fuzz: **FUZZ**, **TONE**, **LEVEL**. Like OCT, it uses an extra voice for every note.
+
+**MOD** picks the effect: OFF, PHASR, FLANG, CHOR, TREM, VIBE, VIBR. Then **RATE**, **DEPTH**, **MIX**. VIBE is the
+throbbing photocell modulation of the sixties, VIBR its vibrato (only the pitch wavers).
 
 ### FX 4/5: DELAY
 
@@ -196,7 +200,7 @@ The drum kits: **HEAVY KIT** (a fully editable kit based on realistic drum sampl
 (USR, SYN) as in SLOOP.
 
 The 16 drum sounds: KICK, SNARE, GHOST, HAT, OPEN HAT, PEDAL, RIDE, BELL, HI TOM, MID TOM, FLOOR, CRASH, CRASH 2,
-CHINA, REV CRASH, DROP.
+CRASH 3, REV CRASH, DROP.
 
 ### The drum sound editor
 

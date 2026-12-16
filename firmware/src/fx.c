@@ -450,8 +450,8 @@ static void tflt_run(djf_t *f, const tsvf_t *c, int32_t *b, uint32_t n, uint32_t
  * The drum track (SLOOP): its left, right, reverb send and delay send each through their own state, the same settings
  * (fx.c mix_block). State in RAM (.bss): 580 B a channel; noinline, its own loops */
 /* M-PYRE: the INSERT is the modulation only (the drives are the PEDAL's and the amp's): PHASR FLANG CHOR, and TREM - a
- * tremolo, RATE, DEPTH, SHAPE (a sine .. a square: the amp's chop) */
-enum { IT_OFF, IT_PHASER, IT_FLANGER, IT_CHORUS, IT_TREM, IT_N };
+ * tremolo, RATE, DEPTH, SHAPE (a sine .. a square: the amp's chop); VIBE, VIBR: the photocell modulator (ins_vibe) */
+enum { IT_OFF, IT_PHASER, IT_FLANGER, IT_CHORUS, IT_TREM, IT_VIBE, IT_VIBR, IT_N };
 _Static_assert(IT_N == sizeof N_ITYPE / sizeof N_ITYPE[0], "the INSERT's types as params.c names them");
 #define IL_LEN 256u                     /* FLANG / CHOR: the line, samples (a power of 2: masked) */
 #define PH_ST 4u                        /* PHASR: all-pass stages (two notches, the classic pedal's) */
@@ -558,6 +558,45 @@ static __attribute__((noinline)) void ins_trem(ins_t *s, const int16_t *p, int32
     s->w = w;
 }
 
+/* VIBE, VIBR: a sixties photocell modulator: four all-pass stages as PHASR's, but each with its own capacitor, so their
+ * corners lie far apart (at the dark end 53, 4, 1700 and 170 Hz) and the notches never line up: a throb, not a
+ * swoosh. A lamp drives them: it lights faster than it cools and the cells lag behind it, so the sweep is lopsided and
+ * shallower when fast. RATE, DEPTH; VIBE the dry with the swept, VIBR the swept alone (the pitch wavers) */
+static const int16_t VB_A[33] = {                       /* an all-pass' coefficient at 10 Hz x 2^(i / 3), Q14 */
+    -16361, -16355, -16347, -16337, -16325, -16310, -16291, -16267, -16236, -16198, -16150,
+    -16090, -16015, -15920, -15802, -15654, -15469, -15239, -14954, -14602, -14169, -13639,
+    -12994, -12215, -11282, -10172, -8864, -7330, -5536, -3431, -917, 2203, 6403,
+};
+static __attribute__((noinline)) void ins_vibe(ins_t *s, const int16_t *p, int32_t *b, uint32_t n, int32_t tw)
+{
+    static const int16_t CO[PH_ST] = {1849, -1132, 5682, 3136};   /* the corners, dark: log2(f / 10 Hz) x 768 */
+    int32_t a[PH_ST], w = s->w, dc = s->dc, l, wet = s->type == IT_VIBR;
+    uint32_t i, k;
+    s->ph += n * (LFO_INC[clamp(p[P_IA], 0, 127)] / CTL);
+    l = osc_sine(s->ph) + 32768;                        /* the lamp's drive 0 .. 65535; its glow, kept in hold */
+    s->hold += (l - s->hold) >> (l > s->hold ? 4 : 6);  /* (~12 ms up, ~46 ms down) */
+    l = ((s->hold >> 4) * clamp(p[P_IB], 0, 127)) >> 8; /* up to ~2000 */
+    l += l >> 1;                                        /* .. ~3000: 3.9 octaves at DEPTH 127 */
+    for (k = 0; k < PH_ST; k++) {
+        int32_t q = clamp(CO[k] + l, 0, 32 * 256 - 1), j = q >> 8;   /* 256 a third of an octave */
+        a[k] = VB_A[j] + (((VB_A[j + 1] - VB_A[j]) * (q & 255)) >> 8);
+    }
+    for (i = 0; i < n; i++) {
+        int32_t x = b[i], u = clamp((x + 4) >> 3, -16383, 16383), y = 0;
+        w += clamp(tw - w, -SL_SLOPE, SL_SLOPE);
+        for (k = 0; k < PH_ST; k++) {
+            y = clamp(s->px[k] + ((a[k] * (u - s->py[k]) + 8192) >> 14), -65535, 65535);
+            s->px[k] = u, s->py[k] = y, u = y;
+        }
+        y <<= 2;                                        /* (y: at an eighth: half of the swept) */
+        dc += ((y << 8) - dc) >> 9;
+        y -= dc >> 8;
+        b[i] = ins_mix(x, wet ? y << 1 : (x >> 1) + y, w);
+    }
+    s->w = w;
+    s->dc = dc;
+}
+
 /* the INSERT of the settings p on one channel b through state s: 1 while it runs (or fades out); 0: dry, bit for bit */
 static __attribute__((noinline)) int ins_run(ins_t *s, const int16_t *p, int32_t *b, uint32_t n)
 {
@@ -573,6 +612,8 @@ static __attribute__((noinline)) int ins_run(ins_t *s, const int16_t *p, int32_t
     }
     if (s->type == IT_TREM)
         ins_trem(s, p, b, n, tw);
+    else if (s->type >= IT_VIBE)
+        ins_vibe(s, p, b, n, tw);
     else
         ins_swept(s, p, b, n, tw);
     return s->w != 0;
@@ -608,7 +649,7 @@ static void mix_part(track_t *t, uint32_t n, mixacc_t *mx, int32_t *b)   /* into
     memcpy(t->p, pn, sizeof pnew[0]);
 }
 /* M-PYRE: the rhythm guitar doubled - a heavy guitar is always played twice, hard left and hard right. With a CLEAN,
- * CRNCH or HIGH amp on, the left is the part as played, the right the same ~16 ms later with its time drifting slowly
+ * PLEXI or HIGH amp on, the left is the part as played, the right the same ~16 ms later with its time drifting slowly
  * (+-1.4 ms at ~0.35 Hz: a few cents up and down, as a second take's pitch and timing wander): the width of two
  * takes; PAN moves the pair. (LEAD and BASS stay in the middle) */
 #define DBL_N 1024u
@@ -883,7 +924,7 @@ static void cpu1_units_job(uint32_t arg)                /* core 1's job: the uni
  * measured alone): a part, more with samples (read from the flash), plus its amp; the drums; core 0's own (the buses) */
 static uint32_t unit_w(const track_t *t)
 {
-    static const uint8_t AW[8] = {0, 21, 24, 22, 23, 17, 17, 17};   /* OFF CLEAN CRNCH HIGH LEAD BASS (BASS BASS) */
+    static const uint8_t AW[8] = {0, 21, 24, 22, 23, 17, 17, 17};   /* OFF CLEAN PLEXI HIGH LEAD BASS (BASS BASS) */
     return (ENGINES[t->engine] == &ENG_SAMPLE ? 16u : 8u) + AW[t->p[P_AMP] & 7];
 }
 /* the units core 1 renders this block: the split that loads the two cores most evenly (M-PYRE; SLOOP: always the last

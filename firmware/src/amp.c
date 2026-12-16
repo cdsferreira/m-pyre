@@ -62,7 +62,7 @@ static amp_st_t amp_st[NPART];
 
 /* ---- in front of the amp (track_pre), on every synth part: VOL, TONE, COMP, the PEDAL */
 typedef struct {
-    bq_st_t pd[3], wah;
+    bq_st_t pd[4], wah;
     int32_t vol, env, cg;                           /* VOL as it glides (Q15); COMP's envelope and gain (Q15) */
     int32_t tl, tl2;                                /* the pedal's TONE (two one-pole low-passes, ~600 Hz) */
     int32_t pt;                                     /* .. and its share after the amp (a one-pole, ~1.5 kHz) */
@@ -74,7 +74,7 @@ static void track_pre(track_t *t, int32_t *b, uint32_t n)
     pre_st_t *s = &pre_st[(uint32_t)(t - trk) % NPART];
     /* VOL as a guitar's volume pot (audio taper: half way about -20 dB, 10^(2 (v / 127 - 1)) = 2^((v - 127) * 10 / 192)) */
     int32_t vt = t->p[P_PVOL] >= 127 ? 32767 : t->p[P_PVOL] <= 0 ? 0 : (int32_t)(pow2_q16((t->p[P_PVOL] - 127) * 10) >> 1);
-    int32_t comp = t->p[P_COMP], ped = t->p[P_PEDAL] < 5 ? t->p[P_PEDAL] : 0, wah = t->p[P_WAH], i;   /* (5: OCT, voice.c) */
+    int32_t comp = t->p[P_COMP], ped = t->p[P_PEDAL] != 5 ? t->p[P_PEDAL] : 0, wah = t->p[P_WAH], i;   /* (5: OCT, voice.c) */
     /* M-PYRE: a drive pedal's TONE (0 dark .. 64 as voiced .. 127 bright: the highs over ~1.2 kHz x0 .. x1 .. x2) and
      * LEVEL (P_OMIX: 64 as voiced, 2^((v - 64) / 16): -12 .. +12 dB). TONE after the clipping, as a stomp box's: the
      * highs over ~600 Hz x0 (only the lows: dark, woolly) .. x1 .. x5 (cutting) */
@@ -138,6 +138,19 @@ static void track_pre(track_t *t, int32_t *b, uint32_t n)
             y = bq(&PD_FZAA, &s->pd[2], y);
             x = (bq(&PD_FZLP, &s->pd[0], y) + bq(&PD_FZHP, &s->pd[1], y)) >> 3;
             break;
+        case 7:                                     /* OCTFZ, an octave-up fuzz: every note's octave is a voice of its
+                                                     * own (voice.c: rectifying the sum, as the old boxes do, broke up as
+                                                     * soon as two notes rang together); here ROUND's clip, a little softer */
+        case 6:                                     /* ROUND, a sixties two-transistor fuzz: the pick's bite lifted, one
+                                                     * lopsided clip - the top squashed early, the bottom late (even
+                                                     * harmonics, a vowel in it). One stage only: turned down (VOL, a soft
+                                                     * key) the note falls out of the clipping and comes clean */
+            y = bq(&PD_RDPU, &s->pd[0], bq(&PD_RDLO, &s->pd[3], x));
+            y = (int32_t)(((int64_t)y * pg * (ped == 7 ? 2 : 3)) >> 12) + 13000;
+            y = amp_tanh(y > 0 ? y : y >> 1) - 12357;       /* (tanh(13000): silence stays at 0) */
+            y = bq(&PD_DSHP, &s->pd[1], y);
+            x = (bq(&PD_FZAA, &s->pd[2], y) * 3) >> 2;
+            break;
         default:
             break;
         }
@@ -164,7 +177,7 @@ static void track_ptone(track_t *t, int32_t *b, uint32_t n)
 {
     pre_st_t *s = &pre_st[(uint32_t)(t - trk) % NPART];
     int32_t g, i;
-    if (t->p[P_PEDAL] < 1 || t->p[P_PEDAL] > 4 || t->p[P_TONE] == 64 || !t->p[P_AMP])
+    if (t->p[P_PEDAL] < 1 || t->p[P_PEDAL] == 5 || t->p[P_TONE] == 64 || !t->p[P_AMP])
         return;
     g = t->p[P_TONE] < 64 ? 13107 + t->p[P_TONE] * 307 : 32767 + (t->p[P_TONE] - 64) * 520;
     for (i = 0; i < (int32_t)n; i++) {
@@ -313,8 +326,8 @@ static void track_amp(track_t *t, int32_t *b, uint32_t n)
         if (g2 < 1 && m->g2)
             g2 = 1;
         if (type > 1 && gk < 0) {                       /* below 80 the stages leave saturation: made up, measured
-                                                         * (CRNCH -29 dB at 0, HIGH -7.5, LEAD -7: ~ gk^2) */
-            static const uint8_t MKC[3] = {147, 38, 36};
+                                                         * (PLEXI -22 dB at 0, HIGH -7.5, LEAD -7: ~ gk^2) */
+            static const uint8_t MKC[3] = {112, 38, 36};
             gmk = (int32_t)(pow2_q16((gk * gk * MKC[(type - 2) % 3]) >> 10) >> 4);
         }
     }
@@ -323,7 +336,7 @@ static void track_amp(track_t *t, int32_t *b, uint32_t n)
         kb[j] = v > 0 ? v * 260 : v * 128;          /* Q14 */
     }
     {   /* make-up per amp: a held note about as loud as the CLEAN amp's, under the master limiter (measured renders) */
-        static const int16_t MK[4] = {13000, 1840, 578, 801};    /* (1.0: HI-GAIN, LEAD as loud as before; 1.0.1: -3.4 / -2.7 dB,
+        static const int16_t MK[4] = {13000, 5900, 578, 801};    /* (1.0: HI-GAIN, LEAD as loud as before; 1.0.1: -3.4 / -2.7 dB,
                                                          * what the refitted eq adds) */
         mk = (int32_t)(((int64_t)MK[(type - 1) & 3] * gmk) >> 12);
     }

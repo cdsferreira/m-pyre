@@ -89,16 +89,16 @@ static int32_t drum_set(void)
 /* The drum track's 16 sounds, one per white key, F3 (kick) .. G5 (cowbell): kicks, snare and clap,
  * the hi-hats, rim and a second snare, the toms, the cymbals, the percussion. Each plays a GM note
  * (the sampled kits: their samples; the synthesised kits: drum_synth.c DS_MAP). M-PYRE: a metal kit's lanes -
- * kick, snare and ghost, the hats, ride and its bell side by side, three toms, two crashes and the china, then the
+ * kick, snare and ghost, the hats, ride and its bell side by side, three toms, three crashes (the third Crash 2, lower), then the
  * effects: the crash backwards and a drop (tools/prep_mpyre.py KIT). A black key plays
  * the lane of the white key left of it (two fingers on one sound). */
 static const uint8_t LANE_NOTE[DRUM_LANES] = {36, 38, 40, 42, 46, 44, 51, 53, 48, 47, 43, 49, 57, 52, 84, 83};
 static const char *const LANE_NAME[DRUM_LANES] = {
     "KICK", "SNARE", "GHOST", "HAT", "OPEN HAT", "PEDAL", "RIDE", "BELL",
-    "HI TOM", "MID TOM", "FLOOR", "CRASH", "CRASH 2", "CHINA", "REV CRASH", "DROP"};
+    "HI TOM", "MID TOM", "FLOOR", "CRASH", "CRASH 2", "CRASH 3", "REV CRASH", "DROP"};
 static const char *const LANE_SHORT[DRUM_LANES] = {           /* 5 characters: tiles, dials */
     "kick", "snare", "ghost", "hat", "open", "pedal", "ride", "bell",
-    "tom h", "tom m", "floor", "crash", "crsh2", "china", "rev", "drop"};
+    "tom h", "tom m", "floor", "crash", "crsh2", "crsh3", "rev", "drop"};
 /* a GM note (MIDI in, old projects) -> its lane: the nearest sound of the 16 (35..81; below: kick). M-PYRE: the two
  * effects (REV CRASH, DROP) are notes 84, 83 (no GM sound: a GM part never plays them), above 81 else the crash */
 static const uint8_t LANE_OF_GM[81 - 35 + 1] = {

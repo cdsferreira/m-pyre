@@ -105,7 +105,7 @@
     <span style="--c: var(--c-hat)">Hats, pedal hat</span>
     <span style="--c: var(--c-ride)">Ride, bell</span>
     <span style="--c: var(--c-tom)">Toms</span>
-    <span style="--c: var(--c-cym)">Crashes, china, reverse crash</span>
+    <span style="--c: var(--c-cym)">Crashes, reverse crash</span>
     <span style="--c: var(--c-fx)">Drop (a riser effect)</span>
     <span style="--c: #6d625b">Black key: the white key to its left</span>
   </div>
@@ -162,9 +162,9 @@
     <tr><td><b>AMP</b></td><td>AMP</td><td>CAB</td><td>PRES</td><td>COMP</td></tr>
     <tr><td><b>AMP 2</b></td><td>GAIN</td><td>BASS</td><td>MID</td><td>TREB</td></tr>
   </table>
-  <div class="row"><div><kbd>AMP</kbd></div><div>OFF, CLEAN, CRNCH, HIGH, LEAD, BASS.</div></div>
+  <div class="row"><div><kbd>AMP</kbd></div><div>OFF, CLEAN, PLEXI, HIGH, LEAD, BASS.</div></div>
   <div class="row"><div><kbd>CAB</kbd></div><div>AUTO (the amp's own), CLEAN, CRNCH, HIGH, LEAD, BASS, OFF – real impulse responses.</div></div>
-  <div class="row"><div><span class="how">menu</span> <kbd>GTR DOUBLE</kbd></div><div>CLEAN, CRNCH and HIGH are double-tracked left / right; OFF plays them once, in the middle.</div></div>
+  <div class="row"><div><span class="how">menu</span> <kbd>GTR DOUBLE</kbd></div><div>CLEAN, PLEXI and HIGH are double-tracked left / right; OFF plays them once, in the middle.</div></div>
 </section>
 
 <section class="card">
@@ -178,8 +178,8 @@
     <tr><td><b>4 DELAY</b></td><td>TIME</td><td>FDBK</td><td>TONE</td><td>MIX</td></tr>
     <tr><td><b>5 REVERB</b></td><td>TYPE</td><td>SIZE</td><td>TONE</td><td>MIX</td></tr>
   </table>
-  <div class="row"><div><kbd>PEDAL</kbd></div><div>OFF, BOOST, OD, DIST, FUZZ, OCT (octaver: OCT+, OCT−, LEVEL).</div></div>
-  <div class="row"><div><kbd>MOD</kbd></div><div>OFF, PHASR, FLANG, CHOR, TREM.</div></div>
+  <div class="row"><div><kbd>PEDAL</kbd></div><div>OFF, BOOST, OD, DIST, FUZZ, OCT (octaver: OCT+, OCT−, LEVEL), ROUND, OCTFZ.</div></div>
+  <div class="row"><div><kbd>MOD</kbd></div><div>OFF, PHASR, FLANG, CHOR, TREM, VIBE, VIBR.</div></div>
   <div class="row"><div><kbd>TIME</kbd> / <kbd>TYPE</kbd></div><div>Start at OFF: turn them to switch delay / reverb on. Both are shared; MIX is per track.</div></div>
 </section>
 
@@ -216,7 +216,7 @@
   // the 27 keys F3..G5: 16 white (the 16 drum sounds), 11 black (the sound of the white key to the left)
   const DRUM = [["KICK", "kick"], ["SNARE", "snare"], ["GHOST", "snare"], ["HAT", "hat"], ["OPEN HAT", "hat"], ["PEDAL", "hat"],
     ["RIDE", "ride"], ["BELL", "ride"], ["HI TOM", "tom"], ["MID TOM", "tom"], ["FLOOR", "tom"], ["CRASH", "cym"],
-    ["CRASH 2", "cym"], ["CHINA", "cym"], ["REV CRASH", "cym"], ["DROP", "fx"]];
+    ["CRASH 2", "cym"], ["CRASH 3", "cym"], ["REV CRASH", "cym"], ["DROP", "fx"]];
   const NAMES = "F3 G3 A3 B3 C4 D4 E4 F4 G4 A4 B4 C5 D5 E5 F5 G5".split(" ");
   const kb = document.getElementById("kb");
   DRUM.forEach(([n, c], i) => {

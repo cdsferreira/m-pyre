@@ -5,13 +5,15 @@
  * pedal plays), its name. After the stomp boxes' look, no maker's marks:
  *   BOOST  green, black toothed knobs with silver caps       OD    yellow, gold caps
  *   DIST   orange, silver caps                              FUZZ  hammered silver, a sweep printed round DRIVE
+ *   ROUND  a round blue box, black knobs                 OCTFZ purple, yellow print, silver caps
+ *   VIBE, VIBR  charcoal, cream knobs
  *   OCT    a brown frame round a black panel, white print
  *   PHASR light green, FLANG magenta, CHOR light blue, TREM petrol: RATE DEPTH MIX in a row
  *   DELAY  grey, blue knobs: TIME FDBK TONE MIX              REVERB  dark grey: TYPE SIZE TONE MIX
  * (TIME and TYPE turned fully left: OFF; MIX the selected track's, as the FX overview's DLY and REV)
  * The drive pedals: DRIVE left, TONE small in the middle, LEVEL right. Drawn into one strip of 240 x 102 under the
  * values, only when something it shows changed. Uses the AMP view's drawing (ui_amp.c) */
-enum { PK_BOOST, PK_OD, PK_DIST, PK_FUZZ, PK_OCT, PK_PHASR, PK_FLANG, PK_CHOR, PK_TREM, PK_DELAY, PK_REVERB, PK_OFF };
+enum { PK_BOOST, PK_OD, PK_DIST, PK_FUZZ, PK_OCT, PK_ROUND, PK_OCTFZ, PK_PHASR, PK_FLANG, PK_CHOR, PK_TREM, PK_VIBE, PK_VIBR, PK_DELAY, PK_REVERB, PK_OFF };
 typedef struct {
     uint16_t body, ink, cap_l, cap_d;    /* the enclosure, its print, the knobs' caps (light .. dark) */
     uint8_t row;                         /* 0: the drive layout (two big, a small one), 3: three in a row, 4: four */
@@ -23,10 +25,14 @@ static const pedal_t PEDALS[PK_OFF + 1] = {
     {RGB(240, 120, 36), RGB(70, 40, 20), RGB(244, 244, 244), RGB(150, 150, 156), 0, "DISTORTION"},
     {RGB(176, 180, 186), RGB(50, 52, 58), RGB(244, 244, 244), RGB(150, 150, 156), 0, "FUZZ"},
     {RGB(96, 64, 46), RGB(240, 240, 240), RGB(84, 84, 88), RGB(10, 10, 12), 0, "OCTAVE"},
+    {RGB(34, 62, 150), RGB(236, 240, 250), RGB(84, 84, 88), RGB(10, 10, 12), 0, "ROUND FUZZ"},
+    {RGB(96, 46, 130), RGB(250, 226, 120), RGB(244, 244, 244), RGB(150, 150, 156), 0, "OCTAVE FUZZ"},
     {RGB(120, 214, 96), RGB(16, 50, 20), RGB(84, 84, 88), RGB(10, 10, 12), 3, "PHASER"},
     {RGB(206, 40, 150), RGB(250, 230, 244), RGB(84, 84, 88), RGB(10, 10, 12), 3, "FLANGER"},
     {RGB(110, 186, 236), RGB(14, 40, 70), RGB(84, 84, 88), RGB(10, 10, 12), 3, "CHORUS"},
     {RGB(20, 120, 128), RGB(220, 246, 246), RGB(84, 84, 88), RGB(10, 10, 12), 3, "TREMOLO"},
+    {RGB(46, 48, 54), RGB(232, 226, 206), RGB(236, 232, 220), RGB(150, 144, 130), 3, "VIBE"},
+    {RGB(46, 48, 54), RGB(232, 226, 206), RGB(236, 232, 220), RGB(150, 144, 130), 3, "VIBRATO"},
     {RGB(196, 198, 204), RGB(30, 32, 40), RGB(120, 170, 255), RGB(20, 60, 160), 4, "DELAY"},
     {RGB(92, 96, 106), RGB(236, 238, 244), RGB(84, 84, 88), RGB(10, 10, 12), 4, "REVERB"},
     {RGB(44, 44, 48), RGB(140, 140, 146), RGB(84, 84, 88), RGB(10, 10, 12), 3, ""},
@@ -86,10 +92,15 @@ UI_SMALL static void pedal_draw(int32_t kind, int on)
     cv_begin(240, 102, C_BLACK);
     for (y = 2; y < 102; y++) {                         /* the enclosure: its top corners rounded, lit from above */
         int32_t in = y < 10 ? 8 - (int32_t)((y - 2) * (y - 2)) / 8 : 0, e = in < 0 ? 0 : in;
-        uint16_t c = y < 5 ? av_add(p->body, 40) : y > 90 ? av_add(p->body, -(y - 90) * 3) : p->body;
+        uint16_t c;
+        if (kind == PK_ROUND)                           /* a round box: the top of its circle */
+            for (e = 0; e < 100 && (114 - e) * (114 - e) * 25 + (102 - y) * (102 - y) * 33 > 114 * 114 * 25; e++)
+                ;
+        c = y < 5 ? av_add(p->body, 40) : y > 90 ? av_add(p->body, -(y - 90) * 3) : p->body;
         cv_rect(6 + e, y, 228 - 2 * e, 1, c);
     }
-    cv_rect(6, 4, 2, 98, av_add(p->body, 24)), cv_rect(232, 4, 2, 98, av_add(p->body, -40));
+    if (kind != PK_ROUND)
+        cv_rect(6, 4, 2, 98, av_add(p->body, 24)), cv_rect(232, 4, 2, 98, av_add(p->body, -40));
     if (kind == PK_FUZZ)                                /* hammered: a grain of dents */
         for (y = 6; y < 102; y++)
             for (x = 8; x < 232; x++)

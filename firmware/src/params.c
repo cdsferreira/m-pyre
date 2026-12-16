@@ -30,7 +30,7 @@ static const uint16_t ESYNC_UNITS[ESYNC_N] = {0, 4, 6, 8, 9, 12, 16, 18, 24, 32,
                                               96, 128, 144, 192, 256, 288, 384, 576, 768, 1152, 1536};
 static uint32_t esync_idx(int32_t v) { return (uint32_t)(v & 127) * ESYNC_N >> 7; }   /* (param_format's split) */
 /* the INSERT's types (fx.c IT_*; append-only: stored). Its three values A B C mean what the type says (ins_desc) */
-static const char *const N_ITYPE[] = {"OFF", "PHASR", "FLANG", "CHOR", "TREM"};   /* (M-PYRE: modulation only) */
+static const char *const N_ITYPE[] = {"OFF", "PHASR", "FLANG", "CHOR", "TREM", "VIBE", "VIBR"};   /* (M-PYRE: modulation only) */
 static const char *const N_RTYPE[] = {"OFF", "ROOM", "HALL", "PLATE", "SPRIN", "CLOUD"};   /* M-PYRE: G_RTYPE (fx.c fx_buses) */
 static const char *const N_AMODE[] = {"OFF", "UP", "DN", "UPDN", "RND", "ORD",   /* (append-only: seq.c AM_*) */
                                        "REPEAT", "DNUP", "UP+8", "CONV", "DIVG", "PINKY", "THUMB", "WALK", "CHORD"};
@@ -61,9 +61,9 @@ static const char *const N_SLCR[] = {"OFF", "GATE", "STUT"};             /* SL_O
 static const char *const N_SLDIV[] = {"1/8", "1/16", "1/32", "8T", "16T", "32T"};   /* SL_DEN */
 static const char *const N_CHORD[] = {"OFF", "PW", "PW+", "OCT", "TERZ", "TRIAD", "7TH", "9TH", "SUS4"};   /* seq.c CHORD_DEG
                                                  * (M-PYRE: PW .. TERZ keep the keys chromatic: riffs) */
-static const char *const N_AMP[] = {"OFF", "CLEAN", "CRNCH", "HIGH", "LEAD", "BASS"};   /* amp.c */
+static const char *const N_AMP[] = {"OFF", "CLEAN", "PLEXI", "HIGH", "LEAD", "BASS"};   /* amp.c */
 static const char *const N_CAB[] = {"AUTO", "CLEAN", "CRNCH", "HIGH", "LEAD", "BASS", "OFF"};
-static const char *const N_PEDAL[] = {"OFF", "BOOST", "OD", "DIST", "FUZZ", "OCT"};
+static const char *const N_PEDAL[] = {"OFF", "BOOST", "OD", "DIST", "FUZZ", "OCT", "ROUND", "OCTFZ"};   /* stored: append only */
 static const char *const N_ROLL[] = {"1/8", "1/16", "1/32", "32T", "1/64"};   /* seq.c ROLL_DEN */
 static const char *const N_ENGNAME[] = {"ANALOG", "DIGITAL", "PHASE", "LOFI", "SAMPLE", "VOICE", "TRIO", "WHEEL", "GRAIN",
                                         "FM6", "PHYS", "NOISE",
@@ -262,7 +262,7 @@ static const param_desc_t *track_desc(const track_t *t, uint32_t id)
     if (!is_drum(t) && (id == P_PDRV || id == P_TONE || id == P_OMIX) && t->p[P_PEDAL] >= 3) {
         int32_t pd = t->p[P_PEDAL];
         if (id == P_PDRV)
-            return &PED_DESC[pd == 3 ? 0 : pd == 4 ? 1 : 2];
+            return &PED_DESC[pd == 3 ? 0 : pd == 5 ? 2 : 1];
         if (pd == 5)
             return &PED_DESC[id == P_TONE ? 3 : 4];
     }

@@ -51,16 +51,16 @@ guitar performances on the knobs: bend, vibrato, palm mute, whammy, wah. Write a
 ## Features
 
 - **Guitar and bass, sampled:** History Of Sky's DI guitar, palm mutes and picked bass, tuned and looped. Presets:
-  CLEAN GTR, CRUNCH GTR, HI-GAIN, DJENT GTR, LEAD GTR, PALM MUTE, DI GUITAR, PICK BASS, DRIVE BASS, HEAVY BASS.
+  CLEAN GTR, PLEXI GTR, HI-GAIN, FUZZ GTR, LEAD GTR, PALM MUTE, DI GUITAR, PICK BASS, DRIVE BASS, HEAVY BASS.
 - **From idea to song:** four tracks to record on — drums, bass, rhythm guitar, lead — with the step sequencer, song
   mode and sections A–D to turn a riff into a song.
-- **Five amps** drawn on the screen (CLEAN, CRNCH, HIGH, LEAD, BASS) with GAIN, BASS, MID, TREB, presence and a
+- **Five amps** drawn on the screen (CLEAN, PLEXI, HIGH, LEAD, BASS) with GAIN, BASS, MID, TREB, presence and a
   compressor, through the band's own cabinet IRs. HIGH and LEAD are voiced on the band's own guitar and amp. Rhythm
   guitars are doubled left and right.
-- **A pedalboard:** BOOST, OD, DIST, FUZZ and an octave pedal; PHASER, FLANGER, CHORUS, TREMOLO; a delay; a reverb
+- **A pedalboard:** BOOST, OD, DIST, two FUZZes, an octave fuzz and an octave pedal; PHASER, FLANGER, CHORUS, TREMOLO, VIBE; a delay; a reverb
   with ROOM, HALL, PLATE, SPRING and CLOUD. Wah, whammy and a volume pedal on every guitar and bass track.
 - **HEAVY KIT:** a fully editable kit based on realistic drum samples, with a hi-hat pedal, ride bell, three toms,
-  two crashes and a china, plus the synthesised kits 808, 909, 606, 80S, VINTAGE, TRAP and INDUSTR. Each sound has its
+  three crashes, plus the synthesised kits 808, 909, 606, 80S, VINTAGE, TRAP and INDUSTR. Each sound has its
   own level, punch, pitch and decay, and the kit is drawn on the screen as it plays.
 - **Live controls for realistic guitar performances:** power chords (PW, PW+, OCT, TERZ), bend, vibrato, palm mutes,
   legato, whammy and wah on the LIVE view; palm mutes, slides and hammer-ons per step in the sequencer. CHORD NAME

@@ -316,6 +316,7 @@ static void voice_start(track_t *t, voice_t *v, uint32_t note, uint32_t vel, int
     uint32_t ph0 = v->ph[0], ph1 = v->ph[1], ph2 = v->ph[2];
     int32_t s0 = v->s[0], s1 = v->s[1], s4 = v->s[4], s5 = v->s[5], s6 = v->s[6], s7 = v->s[7];
     v->note = (uint8_t)note;
+    v->oct = 0;
     v->vel = (uint8_t)vel;
     v->gate = 1;
     v->active = 1;
@@ -366,9 +367,12 @@ static void voice_start(track_t *t, voice_t *v, uint32_t note, uint32_t vel, int
 /* M-PYRE: the OCT pedal (P_PEDAL 5, as a BOSS OC-5): a voice an octave up at OCT+ (P_PDRV), one an octave down at
  * OCT- (P_TONE), the note itself at LEVEL (P_OMIX: full from the middle up). Velocities; 0 = that voice off */
 #define PED_OCT 5
+#define PED_OCTFZ 7                                  /* the octave fuzz: the note and, louder, its octave up; the fuzz: amp.c */
 static uint32_t oct_vel(const track_t *t, uint32_t k, uint32_t vel)   /* k: 0 up, 1 down, 2 the note */
 {
     uint32_t v;
+    if (!is_drum(t) && t->p[P_PEDAL] == PED_OCTFZ)
+        return k == 0u ? vel : k == 2u ? (vel * 5u + 7u) >> 3 : 0u;
     if (is_drum(t) || t->p[P_PEDAL] != PED_OCT)
         return k == 2u ? vel : 0u;
     /* LEVEL (P_OMIX) the note's: 0 none, 64 full; past 64 the octaves go down instead (the note stays on top); the
@@ -543,6 +547,7 @@ static void trk_note_on(track_t *t, uint32_t note, uint32_t vel)
                 voice_t *v2 = voice_alloc(t, (uint32_t)n2);
                 v2->fine = 0;
                 voice_start(t, v2, (uint32_t)n2, ov, t->p[P_GLIDE] != 0);
+                v2->oct = (uint8_t)(note + 1u);
             }
         }
         return;
@@ -576,15 +581,17 @@ static void strum_cancel(const track_t *t, uint32_t note, int all)
             stq[i].on = 0;
 }
 static void trk_note_off1(track_t *t, uint32_t note);
-static void trk_note_off(track_t *t, uint32_t note)   /* M-PYRE: and the OCT pedal's voices */
+static void trk_note_off(track_t *t, uint32_t note)   /* M-PYRE: and the octave pedals' voices */
 {
+    uint32_t i;
     trk_note_off1(t, note);
-    if (t->p[P_PEDAL] == PED_OCT && voice_mode(t) == V_POLY && !is_drum(t)) {
-        if (note + 12u < 128u)
-            trk_note_off1(t, note + 12u);
-        if (note >= 12u)
-            trk_note_off1(t, note - 12u);
-    }
+    if (is_drum(t))
+        return;
+    for (i = 0; i < NVOICE; i++)                        /* (by the key they belong to, whatever the pedal is now: one */
+        if (t->v[i].oct == note + 1u && t->v[i].gate) { /* switched while a key was down left its octave sounding) */
+            t->v[i].gate = 0;
+            t->v[i].stage = 3;
+        }
 }
 static void trk_note_off1(track_t *t, uint32_t note)
 {
@@ -617,7 +624,7 @@ static void trk_note_off1(track_t *t, uint32_t note)
         }
     }
     for (i = 0; i < NVOICE; i++)                        /* POLY voices (also ones left from another mode: */
-        if (t->v[i].note == note && t->v[i].gate &&     /* VOICE changed while they were held) */
+        if (t->v[i].note == note && !t->v[i].oct && t->v[i].gate &&     /* VOICE changed while they were held) */
             (mode == V_POLY || i >= (mode == V_UNISON ? trk_nvoice(t) : 1u) || t->mono_note != note)) {
             t->v[i].gate = 0;
             t->v[i].stage = 3;
