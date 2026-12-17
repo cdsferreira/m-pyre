@@ -20,6 +20,7 @@ which M-PYRE is built on. SLOOP's [guide](reference/sloop/GUIDE.md) describes it
 9. [The drums](#9-the-drums)
 10. [The sound pack](#10-the-sound-pack)
 11. [Settings](#11-settings)
+12. [Practising with a song](#12-practising-with-a-song)
 
 ## 1. The tracks
 
@@ -243,4 +244,18 @@ Hold **GLO** for about 1.2 seconds for the menu. M-PYRE adds the palettes **EMBE
 **RED**, **MONO** and **LIGHT**, **CHORD NAME** (SCREEN, off by default; see [The LIVE view](#7-the-live-view)) and
 **GTR DOUBLE** (SEQ, on by default; see [The amp](#5-the-amp)). **ABOUT** shows the version and the credits.
 
+**COUNT-IN** (SEQ, off by default): see [Practising with a song](#12-practising-with-a-song).
+
 The other settings are SLOOP's: see its [guide](reference/sloop/GUIDE.md).
+
+## 12. Practising with a song
+
+In song mode (SAVE + key 13), for the [jam songs](jams/README.md) or your own:
+
+| Do | What happens |
+|---|---|
+| **SELECT** | the tempo, before PLAY or while the song plays; the key stays, and every section keeps the tempo |
+| **SAVE + key 15** while the song plays | **HOLD**: the section playing repeats (*HOLD A*); again: the song goes on |
+| **SAVE + key 1–4** while the song plays | to section A–D on the next bar, held there (*NEXT, HELD: B*); SAVE + key 15 lets the song go on |
+| **GLO + key 1–4** while the song plays | mute or unmute a track: it stays so through every section, until STOP |
+| menu SEQ > **COUNT-IN** ON | PLAY clicks one bar, then the song (or the loop) starts; PLAY during the clicks calls it off |

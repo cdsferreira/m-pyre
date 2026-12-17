@@ -870,6 +870,11 @@ static volatile uint8_t rec_wait;             /* 1: armed, waits for a note */
 static uint8_t rec_tempo;                     /* REC screen MODE: 0 FREE, 1 TEMPO (an empty project) */
 static uint8_t rec_count;                     /* REC screen START: 0 NOTE, 1 COUNT (one bar of clicks) */
 static volatile uint8_t ci_on;                /* the count-in runs (armed, COUNT, PLAY) */
+static uint8_t play_count;                    /* M-PYRE: menu SEQ > COUNT-IN: 1 = ON, PLAY clicks one bar, then the song or
+                                               * the loop starts (a setting of the FM-1: project.c midi part) */
+static volatile uint8_t ci_play;              /* the count-in runs for PLAY (no recording after it) */
+static uint8_t mute_kept;                     /* M-PYRE practice: the tracks muted or unmuted while the song plays: their
+                                               * MUTE stays so through every section, until STOP (arranger_scene.c) */
 static volatile uint8_t ci_beat;              /* its beats clicked so far - 1 (the UI shows 4 - ci_beat) */
 static uint32_t ci_u;                         /* clock units since it started */
 static volatile uint8_t rec_go;               /* recording just started (the UI says so) */
@@ -3049,8 +3054,9 @@ static void events_block(uint32_t n)
             ft_close();                             /* (PLAY from elsewhere: the editor) */
         } else if (ci_on) {
             ci_on = 0;                              /* PLAY again during the count-in: back to armed */
-        } else if (!ext && rec_wait && rec_count && !song.playing && !mclk_on() &&
-                   !(project_empty() && !rec_tempo)) {
+        } else if (!ext && !song.playing && !mclk_on() &&
+                   ((rec_wait && rec_count && !(project_empty() && !rec_tempo)) || (!rec_wait && play_count))) {
+            ci_play = !rec_wait;                    /* (M-PYRE: COUNT-IN, for PLAY too) */
             ci_on = 1;                              /* COUNT: one bar of clicks first (below) */
             ci_u = 0;
             ci_beat = 0;
@@ -3071,7 +3077,7 @@ static void events_block(uint32_t n)
         }
     }
     if (ci_on) {                                    /* the count-in: 4 beats at the tempo, then go */
-        if (!rec_wait || song.playing) {
+        if ((!rec_wait && !ci_play) || (rec_wait && ci_play) || song.playing) {
             ci_on = 0;                              /* (REC cancelled it, or it started some other way) */
         } else {
             uint32_t b;
@@ -3080,7 +3086,7 @@ static void events_block(uint32_t n)
             if (b >= 4u) {
                 ci_on = 0;
                 seq_start();
-                if (song.playing)
+                if (song.playing && rec_wait)
                     rec_begin();
             } else if (b != ci_beat) {
                 ci_beat = (uint8_t)b;

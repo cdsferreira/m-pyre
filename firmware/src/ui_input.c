@@ -302,6 +302,8 @@ UI_SMALL static void tracks_edit(uint32_t slot, int32_t steps)
     case 1:
         if (t->p[P_MUTE]) {
             t->p[P_MUTE] = 0;
+            if (arrangement_clock.running)
+                mute_kept |= (uint8_t)(1u << (song.sel % NTRK));   /* (M-PYRE: kept through the song) */
             return;
         }
         vp = is_drum(t) ? &song.g[G_DRLVL] : &t->p[P_LEVEL];

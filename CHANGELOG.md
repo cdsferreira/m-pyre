@@ -19,6 +19,9 @@
   mutes) played through TAPE, a new knob of the SAMPLE engine: each key its own tape (a little off pitch, its own wow
   and flutter, a start that comes up to speed) and 8 seconds of tape. Install the new sound pack for it; the SAMPLE
   engine's SET has a new value, FLUTE.
+- **Practising with a song:** SAVE + key 15 HOLDs the section playing; SAVE + key 1–4 while the song plays goes to
+  that section and holds it; a track muted while the song plays stays muted through every section; menu SEQ >
+  **COUNT-IN** clicks one bar before PLAY starts the song or the loop.
 - **60S KIT** (last in the drum kit list): the HEAVY KIT's samples as a sixties kit - smaller drums tuned up, thinner
   and darker cymbals that ring shorter, a top end like tape's. **60S BASS**: the pick bass round and thumping, as old
   flatwounds through a valve amp.

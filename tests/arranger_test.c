@@ -56,6 +56,36 @@ int main(void)
         d.count = 2; d.entry[0] = (arr_entry_t){3, 2}; d.entry[1] = (arr_entry_t){3, 4};
         assert(arr_drop_scene(&d, 3) == 1 && d.count == 4 && d.entry[0].scene == 0 && d.entry[3].scene == 3);   /* none left: the default song */
     }
-    puts("arranger: order, repeats, stop, loop, tempo change, fractional timing, invalid scenes, erased section PASS");
+    {   /* M-PYRE practice: HOLD repeats the step playing; a jump goes to a step on the next bar and holds it */
+        arr_config_t d;
+        arr_clock_t q;
+        uint32_t b;
+        arr_defaults(&d);
+        d.count = 3; d.loop = 0;
+        d.entry[0] = (arr_entry_t){0, 2}; d.entry[1] = (arr_entry_t){1, 1}; d.entry[2] = (arr_entry_t){2, 1};
+        assert(arr_begin(&q, &d, 7) == 0 && !q.hold && !q.jump);
+        q.hold = 1;
+        for (b = 0; b < 8; b++) {                  /* 8 bars held on a 2-bar step: never moves on, never ends */
+            arr_elapse(&q, 44100, 240);
+            assert(arr_next(&q, &d, 44100) == ARR_NONE && q.index == 0 && q.running);
+        }
+        q.hold = 0;
+        arr_elapse(&q, 44100, 240);
+        assert(arr_next(&q, &d, 44100) == ARR_NONE);   /* (the held step plays out its second bar) */
+        arr_elapse(&q, 44100, 240);
+        assert(arr_next(&q, &d, 44100) == 1 && q.index == 1);
+        q.jump = 3;                                /* to step 3 (C) on the next bar, held there */
+        arr_elapse(&q, 22050, 240);
+        assert(arr_next(&q, &d, 44100) == ARR_NONE && q.index == 1);
+        arr_elapse(&q, 22050, 240);
+        assert(arr_next(&q, &d, 44100) == 2 && q.index == 2 && q.hold && !q.jump);
+        arr_elapse(&q, 44100 * 4, 240);
+        assert(arr_next(&q, &d, 44100) == ARR_NONE && q.running);   /* held: the song does not end */
+        q.hold = 0;
+        arr_elapse(&q, 44100, 240);
+        assert(arr_next(&q, &d, 44100) == ARR_DONE);
+        assert(arr_begin(&q, &d, 7) == 0 && !q.hold && !q.jump);   /* PLAY again: no HOLD left over */
+    }
+    puts("arranger: order, repeats, stop, loop, tempo change, fractional timing, invalid scenes, erased section, HOLD, jump PASS");
     return 0;
 }

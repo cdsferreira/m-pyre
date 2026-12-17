@@ -154,6 +154,57 @@ static void play(const jm_t *j, const char *path, int lead)
     printf("  %-28s %5.1f s  full-scale samples %u\n", path, (double)total / FS, nclip);
 }
 
+/* M-PYRE practice, on the last jam (its sections still in proj_slot): COUNT-IN on PLAY, a mute kept through the
+ * song's sections, HOLD and a jump to a section */
+static void practice(const jm_t *j)
+{
+    uint32_t i, bar = FS * 240u / j->bpm, bars = 0;
+    arr_defaults(&arrangement);
+    arrangement.count = j->norder;
+    arrangement.loop = 1;
+    for (i = 0; i < j->norder; i++) {
+        arrangement.entry[i] = (arr_entry_t){j->order[i][0], j->order[i][1]};
+        bars += j->order[i][1];
+    }
+    arrangement_enabled = 1;
+    play_count = 1;                                  /* COUNT-IN: a bar of clicks, then the song */
+    transport_req = 1;
+    run(bar - 4u * CTL);
+    assert(ci_on && !song.playing);
+    run(8u * CTL);
+    assert(!ci_on && song.playing && !song.rec);
+    trk[2].p[P_MUTE] = 1;                            /* the bass muted (GLO + key 3) while the song plays .. */
+    mute_kept |= 4u;
+    for (i = 0; i < bars + 2u; i++) {                /* .. stays muted through every section */
+        run(bar);
+        assert(trk[2].p[P_MUTE] == 1 && trk[1].p[P_MUTE] == 0);
+    }
+    arrangement_clock.jump = 2;                      /* SAVE + the second step's section: there on the next bar, held */
+    run(bar + CTL);
+    assert(arrangement_clock.index == 1u && arrangement_clock.hold);
+    run(bar * 3u * (j->order[1][1] + 1u));
+    assert(arrangement_clock.index == 1u && song.playing);
+    arrangement_clock.hold = 0;                      /* HOLD again: the song goes on */
+    run(bar * (j->order[1][1] + 1u));
+    assert(arrangement_clock.index != 1u);
+    transport_req = 2;
+    run(FS);
+    assert(!song.playing && !mute_kept);
+    transport_req = 1;                               /* PLAY during the count-in: called off */
+    run(4u * CTL);
+    assert(ci_on);
+    transport_req = 1;
+    run(bar * 2u);
+    assert(!ci_on && !song.playing);
+    play_count = 0;
+    transport_req = 1;                               /* COUNT-IN OFF: at once */
+    run(4u * CTL);
+    assert(song.playing && !arrangement_clock.hold);
+    transport_req = 2;
+    run(FS);
+    printf("practice: COUNT-IN, a mute kept through the song, HOLD and a jump PASS\n");
+}
+
 int main(int argc, char **argv)
 {
     const char *dir = argc > 1 ? argv[1] : "build/jams";
@@ -177,6 +228,7 @@ int main(int argc, char **argv)
         snprintf(path, sizeof path, "%s/%02u-lead.wav", dir, i + 1u);
         play(j, path, 1);
     }
+    practice(&JAMS[JM_N - 1u]);
     printf("jam songs: %u, every section in its turn, the player's track kept, nothing hangs PASS\n", JM_N);
     return 0;
 }

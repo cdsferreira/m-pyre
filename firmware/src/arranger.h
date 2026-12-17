@@ -18,6 +18,8 @@ typedef struct {
 typedef struct {
     uint32_t phase;
     uint8_t running, index, bar, error;
+    uint8_t hold, jump;          /* M-PYRE practice: HOLD the step playing (it repeats); jump: 1 + the step to go to on
+                                  * the next bar (then held). Both cleared by arr_begin */
 } arr_clock_t;
 
 static void arr_defaults(arr_config_t *c)
@@ -42,7 +44,7 @@ static int arr_valid(const arr_config_t *c, uint32_t ready)
 }
 static int arr_begin(arr_clock_t *r, const arr_config_t *c, uint32_t ready)
 {
-    r->phase = 0; r->index = 0; r->bar = 0; r->running = 0;
+    r->phase = 0; r->index = 0; r->bar = 0; r->running = 0; r->hold = 0; r->jump = 0;
     r->error = (uint8_t)!arr_valid(c, ready);
     if (r->error) return ARR_INVALID;
     r->running = 1;
@@ -55,8 +57,15 @@ static int arr_next(arr_clock_t *r, const arr_config_t *c, uint32_t sample_rate)
     if (!r->running || !period) return ARR_NONE;
     while (r->phase >= period) {
         r->phase -= period;
+        if (r->jump) {                            /* (M-PYRE) to the step asked for, on this bar, and held there */
+            r->index = (uint8_t)((r->jump - 1u) % (c->count ? c->count : 1u));
+            r->jump = 0; r->bar = 0; r->hold = 1;
+            result = c->entry[r->index].scene;
+            continue;
+        }
         if (++r->bar < c->entry[r->index].bars) continue;
         r->bar = 0;
+        if (r->hold) continue;                    /* (M-PYRE) HOLD: the step again */
         if (++r->index >= c->count) {
             if (!c->loop) { r->running = 0; return ARR_DONE; }
             r->index = 0;

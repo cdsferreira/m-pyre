@@ -27,8 +27,17 @@ Tracks 1 and 2 are yours: the song has no notes there, so it leaves their sound 
 it plays; nothing is reset when the next section comes, and a note you hold rings on. (This needs a firmware with the jam
 songs; an older one reloads the sounds at every section.)
 
-To practise one part over and over, choose **LOOP MODE** (SAVE + key 13 again), then hold **SAVE** and press key **1**
-to **4** for section A to D. The tempo is GLO > BPM.
+## Practising
+
+- **Slower or faster:** turn **SELECT** (the tempo), before PLAY or while the song plays. The key stays the same, and
+  the tempo stays as you set it through every section.
+- **One part over and over:** while the song plays, hold **SAVE** and press key **15**: the section playing repeats
+  (*HOLD A*). Press it again and the song goes on (*SONG GOES ON*). Or hold **SAVE** and press key **1** to **4**: the
+  song goes to that section on the next bar and holds it there.
+- **Without the bass or the drums:** hold **GLO** and press key **3** (bass) or **4** (drums). The mute stays through
+  every section until you stop the song.
+- **A count-in:** menu (hold GLO) > SEQ > **COUNT-IN ON**: PLAY clicks one bar first, then the song starts. PLAY
+  again during the clicks calls it off.
 
 ## The forms
 

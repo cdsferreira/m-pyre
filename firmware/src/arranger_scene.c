@@ -58,6 +58,9 @@ static uint32_t song_free_parts(void)
 static void arrangement_apply(uint32_t scene)
 {
     uint32_t k;
+    int16_t mute[NTRK];
+    for (k = 0; k < NTRK; k++)
+        mute[k] = trk[k].p[P_MUTE];
     proj_leave = song_free_parts();
     for (k = 0; k < NTRK; k++) {
         track_t *t = &trk[k];
@@ -72,6 +75,9 @@ static void arrangement_apply(uint32_t scene)
     }
     proj_apply(&proj_slot[scene], 0);
     proj_leave = 0;
+    for (k = 0; k < NTRK; k++)
+        if ((mute_kept >> k) & 1u)
+            trk[k].p[P_MUTE] = mute[k];
     sync_reload = 1;
     ui.force = 1;
 }
@@ -84,6 +90,7 @@ static void song_backup(void)                  /* (audio ISR: seq_start) */
 {
     proj_capture(&song_keep);
     song_kept = 1;
+    mute_kept = 0;
 }
 static void song_restore(void)                 /* (audio ISR: seq_stop) */
 {
@@ -91,6 +98,7 @@ static void song_restore(void)                 /* (audio ISR: seq_stop) */
     if (!song_kept)
         return;
     song_kept = 0;
+    mute_kept = 0;
     proj_leave = song_free_parts();
     for (i = 0; i < NTRK; i++) {
         if ((proj_leave >> i) & 1u)

@@ -18,7 +18,9 @@
  *         9 fill while held, 10 fill the next bar, the last white key: tap tempo
  *   SAVE  keys 1..4 play section A..D (on the next bar; two or more tapped while SAVE stays held: a chain of
  *         them, looped, each for its pattern's bars), 5..8 store the loop into A..D, 13 loop / song,
- *         14 SONG REC (the order you play becomes the song), 16 the song page
+ *         14 SONG REC (the order you play becomes the song), 16 the song page. M-PYRE: while the song plays,
+ *         1..4 go to that section on the next bar and hold it there, 15 HOLD (the section playing repeats; again:
+ *         the song goes on)
  * The keys' part runs in the audio ISR (seq.c layer_now: no lag, no lost press); the SEQ, SEL and
  * GLO keys come to the UI through seq.c lk_q. HOLD: REC held clears the track, SAVE held saves the
  * project (a ring fills; let go before and nothing happens). */
@@ -370,8 +372,18 @@ UI_SMALL static void layer_key(uint32_t layer, uint32_t k, uint32_t down)
             return;
         b[0] = (char)('A' + (w & 3));
         if (w < 4) {
-            if (arrangement_clock.running) {
-                ui_message("SONG PLAYS");
+            if (arrangement_clock.running) {                /* M-PYRE practice: to that section on the next bar, held */
+                uint32_t j, n = arrangement.count > ARR_STEPS ? ARR_STEPS : arrangement.count;
+                for (j = 0; j < n && arrangement.entry[j].scene != (uint32_t)w; j++)
+                    ;
+                if (j >= n) {
+                    ui_say("NOT IN SONG ", b);
+                } else {
+                    fm1_irq_off();
+                    arrangement_clock.jump = (uint8_t)(j + 1u);
+                    fm1_irq_on();
+                    ui_say("NEXT, HELD: ", b);
+                }
             } else if (!((arrangement_ready() >> w) & 1u)) {
                 ui_say("EMPTY ", b);
             } else if (song.playing) {
@@ -420,6 +432,20 @@ UI_SMALL static void layer_key(uint32_t layer, uint32_t k, uint32_t down)
                 srec = 1;
                 ui_message(live_sec < 0 ? "PICK A PART" : "REC: NEXT BAR");
             }
+        } else if (w == 14) {                              /* M-PYRE practice: HOLD the section the song plays */
+            if (!arrangement_clock.running) {
+                ui_message("PLAY THE SONG FIRST");
+            } else {
+                fm1_irq_off();
+                arrangement_clock.hold ^= 1u;
+                arrangement_clock.jump = 0;
+                fm1_irq_on();
+                b[0] = (char)('A' + (arrangement.entry[arrangement_clock.index % ARR_STEPS].scene & 3u));
+                if (arrangement_clock.hold)
+                    ui_say("HOLD ", b);
+                else
+                    ui_message("SONG GOES ON");
+            }
         } else if (w == 15) {
             studio_open(SC_SONG);
         }
@@ -430,6 +456,8 @@ UI_SMALL static void layer_key(uint32_t layer, uint32_t k, uint32_t down)
             ml_toggle();
         } else if (w >= 0 && w < 4) {
             trk[w].p[P_MUTE] = (int16_t)!trk[w].p[P_MUTE];
+            if (arrangement_clock.running)
+                mute_kept |= (uint8_t)(1u << w);            /* (M-PYRE: it stays so through the song's sections) */
         } else if (w >= 4 && w < 8) {
             song.solo ^= (uint8_t)(1u << (w - 4));
         } else if (w == 8) {
