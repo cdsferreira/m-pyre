@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Modified for M-PYRE by History Of Sky, 2026 (CHANGELOG.md) */
+/* Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) */
 /* SLOOP boot splash: the logo (tools/gen_logo.py -> sloop_logo.h: 16 colours, RLE runs of
  * (run - 1) << 4 | colour), drawn into the canvas in bands of at most 120 rows. */
 #ifndef UI_SMALL                 /* (2.7) compiled for size: not the audio path (gfx.c UI_SMALL); the host tests: nothing */
@@ -65,8 +66,12 @@ UI_SMALL static void sloop_splash(void)
 #endif
     sloop_logo_draw(10);
     const char *v = FELUCCA_VERSION;
-    if (v[0] == 'M' && v[1] == '-' && v[6] == ' ')
-        v += 7;                                         /* "M-PYRE 1.0" -> "1.0" under the wordmark */
+    {
+        const char *s = v;
+        for (; *s; s++)
+            if (*s == ' ' && s[1] >= '0' && s[1] <= '9' && s[2] == '.')
+                v = s + 1;                              /* "FEEDBACK 69 1.0" -> "1.0" under the wordmark */
+    }
     cv_begin(240, 36, C_BLACK);
     cv_text(120 - text_w(&FONT_S, v) / 2, 0, &FONT_S, v, RGB(196, 196, 204));
     cv_text(120 - text_w(&FONT_S, "based on felucca + sloop") / 2, 18, &FONT_S, "based on felucca + sloop", RGB(96, 96, 104));

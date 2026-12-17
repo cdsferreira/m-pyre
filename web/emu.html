@@ -1,7 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only -->
+<!-- Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) -->
 <!-- M-PYRE emulator: the firmware (firmware/host/emu.c) as WebAssembly in an AudioWorklet; tools/build_emu.py
      inlines the module and the sound pack into this page (one file). -->
-<title>M-PYRE Emulator</title>
+<title>FEEDBACK 69 Emulator</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
   /* a single dark look: the FM-1's black panel and its fire colours */
@@ -63,8 +64,8 @@
   }
 </style>
 <main class="page">
-<h1><b>M-PYRE</b> EMULATOR · FM-1</h1>
-<p class="note links">The real M-PYRE firmware running in your browser – try it before you flash. <a href="../">Install it on your FM-1</a> · <a href="https://github.com/HistoryOfSky/m-pyre">GitHub</a></p>
+<h1><b>FEEDBACK 69</b> EMULATOR · FM-1</h1>
+<p class="note links">The real FEEDBACK 69 firmware running in your browser – try it before you flash. <a href="../">Install it on your FM-1</a> · <a href="https://github.com/cdsferreira/m-pyre">GitHub</a></p>
 <div class="fm1" id="fm1">
   <div class="top">
     <div class="screen">
@@ -365,7 +366,7 @@ document.getElementById("power").addEventListener("click", async (e) => {
       else if (data.error) showError(data.error);
       else if (data.ready) restoreSongs();
       else if ("proj" in data) gotProj(data);
-      else if ("loaded" in data) songMsg(data.loaded ? "Loaded." : "Not an M-PYRE song file.");
+      else if ("loaded" in data) songMsg(data.loaded ? "Loaded." : "Not a FEEDBACK 69 song file.");
     };
     node.connect(ctx.destination);
     p.remove();

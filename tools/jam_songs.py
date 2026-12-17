@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
+# Copyright (C) 2026 cdsferreira (FEEDBACK 69)
 """Jam songs: drum and bass backing tracks in late-sixties styles, original parts (no riff, bass line or title of a
 record is quoted). Written here as text, turned into build/jams/jams.h for tests/jam_songs.c, which builds the sections
 as the firmware's own projects and plays them through its song mode.

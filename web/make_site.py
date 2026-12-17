@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
 # Copyright (C) 2026 History Of Sky (M-PYRE)
+# Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md)
 """Make the site (GitHub Pages):
 
   index.html                  redirect to the installer
@@ -140,7 +141,7 @@ def main(pkg, version, out):
         if html.count(mark) != 1:
             raise SystemExit(f"index_pkg.html must contain {mark} once; update make_site.py")
     html = html.replace("/*LIB*/", lib).replace("/*META*/", meta)
-    splash = HERE.parent / "assets" / "mpyre" / "splash.png"      # M-PYRE: the boot picture, inline
+    splash = HERE.parent / "assets" / "feedback69" / "splash.png"   # the boot picture, inline (FEEDBACK 69)
     html = html.replace("<!--LOGO-->", '<img alt="" src="data:image/png;base64,' +
                         base64.b64encode(splash.read_bytes()).decode() + '">' if splash.exists() else "")
     font = HERE.parent / "assets" / "fonts" / "BarlowCondensed-SemiBold.ttf"   # (SIL OFL 1.1: assets/fonts)
@@ -205,7 +206,7 @@ def main(pkg, version, out):
     cs = out / "cheatsheet"                                         # M-PYRE at a glance (fmhub.json "cheat")
     cs.mkdir(parents=True, exist_ok=True)
     shutil.copy(HERE / "cheatsheet.html", cs / "index.html")
-    shutil.copy(HERE.parent / "assets/mpyre/splash.png", cs / "splash.png")
+    shutil.copy(HERE.parent / "assets/feedback69/splash.png", cs / "splash.png")
     for f in ("BarlowCondensed-Bold.ttf", "BarlowCondensed-SemiBold.ttf", "BarlowCondensed-OFL.txt"):
         shutil.copy(HERE.parent / "assets/fonts" / f, cs / f)
     emu = HERE.parent / "build" / "emu" / "m-pyre-emulator.html"     # tools/build_emu.py: the firmware in the browser

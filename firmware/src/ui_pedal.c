@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (C) 2026 History Of Sky (M-PYRE) */
+/* Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) */
 /* M-PYRE: the FX pages as pedals (FX > PEDAL, MOD, DELAY, REVERB). On top the page's four values (as LIVE shows them),
  * under them the top half of the pedal, close up: its colour, its knobs at their values, the CHECK light (on when the
  * pedal plays), its name. After the stomp boxes' look, no maker's marks:

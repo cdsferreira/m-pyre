@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-3.0-only
-# Copyright (C) 2026 History Of Sky (M-PYRE)
+# Copyright (C) 2026 cdsferreira (FEEDBACK 69)
 """M-PYRE: the tape-replay flute (the MELLOTRON preset): three flute notes for the sound pack.
 
   tools/prep_mtron.py [OUT_DIR]        (default build/mpyre; needs numpy and scipy) -> OUT_DIR/flute.json

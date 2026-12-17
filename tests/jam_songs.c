@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
+/* Copyright (C) 2026 cdsferreira (FEEDBACK 69) */
 /* The jam songs (tools/jam_songs.py -> build/jams/jams.h) built as projects on the host and played through the
  * firmware's song mode: OUTDIR/NN.bin (the sections A..D as project.c's bytes, for "jam_songs.py pack"), NN.wav (the
  * whole form once, drums and bass) and NN-lead.wav (its first bars twice, a phrase played on the player's track).

@@ -1,11 +1,11 @@
-# M-PYRE manual
+# FEEDBACK 69 manual
 
-M-PYRE 1.0, the riffbox firmware for the M-VAVE FM-1, by History Of Sky. It's not a groovebox, it's a riffbox: from
-idea to song on the FM-1's four tracks.
+FEEDBACK 69 1.0, a firmware for the M-VAVE FM-1 for late-sixties guitar, based on M-PYRE 1.0.3 by History Of Sky.
 
-This manual covers what M-PYRE adds to the FM-1: the guitar and bass sounds, the amps, the pedals, the LIVE view and
-the drums. The rest — recording, the step sequencer, song mode, MIDI, USB audio and the menu — works as in SLOOP 2.8.1,
-which M-PYRE is built on. SLOOP's [guide](reference/sloop/GUIDE.md) describes it in full.
+This manual covers what M-PYRE and FEEDBACK 69 add to the FM-1: the guitar and bass sounds, the amps, the pedals, the
+LIVE view, the drums and practising with a song. The rest — recording, the step sequencer, song mode, MIDI, USB audio
+and the menu — works as in SLOOP 2.8.1, which M-PYRE is built on. SLOOP's [guide](reference/sloop/GUIDE.md) describes
+it in full. The [jam songs](jams/README.md) have their own page.
 
 ## Contents
 

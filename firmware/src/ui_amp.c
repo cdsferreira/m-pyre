@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (C) 2026 History Of Sky (M-PYRE) */
+/* Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) */
 /* M-PYRE: the AMP view (EDIT > AMP and AMP 2, a synth track's): on top AMP CAB PRES COMP, under them the amp itself, its
  * face after the amp family it plays (no real maker's marks: the cloth, the panel, a wordmark of our own), its knobs
  * GAIN BASS MID TREB on its panel as rings of fire LEDs. KNOB 1..4 turn the top row on AMP, the amp's knobs on AMP 2

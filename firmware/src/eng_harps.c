@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only
- * Copyright (C) 2026 History Of Sky (M-PYRE) */
-/* HARPS: a plucked-string harpsichord (M-PYRE). In FORMANT's engine slot (engines.c: M-PYRE leaves FORMANT out).
+ * Copyright (C) 2026 cdsferreira (FEEDBACK 69) */
+/* HARPS: a plucked-string harpsichord (FEEDBACK 69). In FORMANT's engine slot (engines.c: M-PYRE leaves FORMANT out).
  *
  * Each note is one or two strings, each a waveguide loop (Karplus-Strong, extended): a delay line read at the
  * note's period, a one-pole low-pass (the string's losses grow with frequency), a loss gain, a first-order

@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
+/* Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) */
 /* Exercise the actual sequencer, scene loader and synth mixer together. */
 #define FELUCCA_ARRANGER 1
 #define main hostsim_main

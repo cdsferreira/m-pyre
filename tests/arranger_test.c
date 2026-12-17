@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
+/* Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) */
 #include <assert.h>
 #include <stdio.h>
 #include "../firmware/src/arranger.h"

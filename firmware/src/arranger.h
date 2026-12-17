@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
+/* Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) */
 /* Song order, independent of UI/flash/audio drivers. Durations are 4/4 bars.
  * Audio calls next BEFORE rendering a block, then elapse AFTER it. The clock
  * accumulates samples * BPM, keeping the remainder at every bar boundary. */

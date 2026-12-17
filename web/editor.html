@@ -2,13 +2,14 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only
      Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
      Copyright (C) 2026 History Of Sky (M-PYRE). Modified for M-PYRE by History Of Sky, 2026 (CHANGELOG.md) -->
+<!-- Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) -->
 <!-- Felucca web editor. One file, no libraries. Protocol: EDITOR_PROTOCOL.md.
      Add ?mock=1 to the URL to use a built-in simulated device. -->
 <html lang="ja">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M-PYRE Editor</title>
+<title>FEEDBACK 69 Editor</title>
 <!--PWA--><link rel="manifest" href="../m-pyre.webmanifest"><meta name="theme-color" content="#080000"><link rel="icon" href="../icon-192.png"><!--/PWA-->
 <style>
   /* SLOOP 2.4 editor: the FM-1's screen on a big display. Black, the four track colours, the device's own
@@ -868,10 +869,10 @@
 <body>
 <div class="app">
   <aside class="side">
-    <a class="brand" href="#sound" aria-label="M-PYRE">
+    <a class="brand" href="#sound" aria-label="FEEDBACK 69">
       <svg viewBox="0 0 300 80" role="img" aria-hidden="true">
         <text x="2" y="66" font-family="'Barlow Condensed', 'Arial Narrow', Impact, sans-serif" font-weight="700" font-size="80"
-              textLength="296" lengthAdjust="spacingAndGlyphs" fill="#FF8C1E">M-PYRE</text>
+              textLength="296" lengthAdjust="spacingAndGlyphs" fill="#FF8C1E">FEEDBACK 69</text>
       </svg>
       <span>editor · by History Of Sky</span>
     </a>
@@ -1211,7 +1212,7 @@
       </div>
     </section>
 
-    <footer>M-PYRE by History Of Sky, based on SLOOP (isod89) and Felucca by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments</a>. GPL-3.0.<br>
+    <footer>FEEDBACK 69, based on M-PYRE by History Of Sky, SLOOP (isod89) and Felucca by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments</a>. GPL-3.0.<br>
       <span data-t="foot"></span> M-VAVE and FM-1 are trademarks of their respective owners.<br>
       <a href="FUKIAI-LICENSE.txt" data-t="iconsCredit"></a> · <span data-t="fontCredit"></span></footer>
   </main>
@@ -1343,7 +1344,7 @@ const LVX = {
 };
 /* v7: the parameters a step can lock (firmware seq.c p_lockable: the sound, not the sequencer / arp / key / voice
    mode); ids as core.h: LEVEL .. LFO dests, GATE, the sends, GLIDE, PAN, DETUNE, the SLICER, FILTER, the engine's 8;
-   from 2.6 (pe0 63) also the INSERT's A B C and MIX (54..57); M-PYRE (pe0 83) the amp's knobs and the live controls. pe0: the device's (the newest when none) */
+   from 2.6 (pe0 63) also the INSERT's A B C and MIX (54..57); FEEDBACK 69 (pe0 83) the amp's knobs and the live controls. pe0: the device's (the newest when none) */
 const lockable = (id, pe0 = typeof dev !== "undefined" && dev && dev.info ? dev.info.pe0 : 83) => id <= 16 || id === 32 || (id >= 33 && id <= 36) || id === 38 || id === 39
   || id === 44 || (id >= 45 && id <= 48) || id === 50 || (pe0 >= 63 && id >= 54 && id <= 57) || (id >= pe0 && id <= pe0 + 7)
   || (pe0 >= 83 && ((id >= 64 && id <= 68) || (id >= 70 && id <= 82)));   /* M-PYRE (pe0 83): GAIN..PRES, PEDAL..WAH */
@@ -2468,7 +2469,7 @@ async function backupCapture(rq, info, progress = () => {}) {
 }
 /* a backup file -> {id: Uint8Array}; every object checked against its length and CRC */
 function backupObjects(file) {
-  if (!file || file.format !== BK.FORMAT || !(file.version >= 1) || !Array.isArray(file.objects)) throw new BackupError("bkBad", "not an M-PYRE backup");
+  if (!file || file.format !== BK.FORMAT || !(file.version >= 1) || !Array.isArray(file.objects)) throw new BackupError("bkBad", "not a FEEDBACK 69 backup");
   const m = new Map();
   for (const o of file.objects) {
     const d = b64dec(o.data || "");
@@ -2718,7 +2719,7 @@ async function songCapture(rq, info, name, progress = () => {}) {
 }
 /* a song file -> {objects: Map id -> bytes, order: bytes or null}; every object checked against its length and CRC */
 function songObjects(file) {
-  if (!file || file.format !== SONGF.FORMAT || !(file.version >= 1) || !Array.isArray(file.objects)) throw new BackupError("songBadFile", "not an M-PYRE song");
+  if (!file || file.format !== SONGF.FORMAT || !(file.version >= 1) || !Array.isArray(file.objects)) throw new BackupError("songBadFile", "not a FEEDBACK 69 song");
   const m = new Map();
   for (const o of file.objects) {
     const d = b64dec(o.data || "");
@@ -3380,7 +3381,7 @@ function makeMockDevice(opt = {}) {
         b(0);
         break;
       case CMD.INFO:
-        s(opt.legacy ? "FELUCCA 0.4 BETA (MOCK)" : opt.v3 ? "FELUCCA 0.8 (MOCK)" : "M-PYRE 1.0 (MOCK)"); b(ENG.length); b(P_COUNT); b(G_COUNT); b(NSTEP); b(P_E0);
+        s(opt.legacy ? "FELUCCA 0.4 BETA (MOCK)" : opt.v3 ? "FELUCCA 0.8 (MOCK)" : "FEEDBACK 69 1.0 (MOCK)"); b(ENG.length); b(P_COUNT); b(G_COUNT); b(NSTEP); b(P_E0);
         ENG.forEach((e) => s(e.name));
         if (!opt.legacy) b(NTRK);
         if (v5) b(mockProto);   /* v12: LIVE (2.7), v11: your theme (2.7) */   /* v10: SYN kits (v9: FM6 patches, v8: fill conditions, v7: nudges and locks, v6: backup) */
@@ -4429,7 +4430,7 @@ const DSYN = {
   },
   fromFile(j) {
     if (!j || j.format !== DSYN.FORMAT || !Array.isArray(j.sounds) || j.sounds.length !== DSYN.LANES
-      || j.sounds.some((x) => !Array.isArray(x) || x.length !== DSYN.SIZE)) throw new Error("not an M-PYRE drum synth kit");
+      || j.sounds.some((x) => !Array.isArray(x) || x.length !== DSYN.SIZE)) throw new Error("not a FEEDBACK 69 drum synth kit");
     return { name: String(j.name || "KIT").replace(/[^\x20-\x7E]/g, "").slice(0, 8), crush: (j.crush | 0) & 255,
       sounds: j.sounds.map((x) => DSYN.encode(DSYN.decode(Uint8Array.from(x, (v) => v & 255)))) };
   },
@@ -4556,7 +4557,7 @@ const THEME = {
  * first firmware they saw ("X0X FM-1", "USB-MIDI"…): the names the installer accepts (fm1ota.js FM1_PORT, the same
  * list), as in/out pairs of one name, "Felucca" / "SLOOP" first, then FM-1, then the generic names. connect() keeps the
  * first pair that answers INFO, so a generic name of other gear is tried and left */
-const FM1_PORT = /fm-1|m-pyre|felucca|sloop|clipper|ota|composite|sinco|usb-midi/i;
+const FM1_PORT = /fm-1|m-pyre|feedback 69|felucca|sloop|clipper|ota|composite|sinco|usb-midi/i;
 function fm1Ports(access) {
   const live = (p) => p.state !== "disconnected" && FM1_PORT.test(p.name || "");
   const ins = [...access.inputs.values()].filter(live), outs = [...access.outputs.values()].filter(live);
@@ -4648,10 +4649,10 @@ const TEXT = {
     sfTitle: "ソング", sfHelp: "ソングファイルには、再生中のループ、セクション A–D とその順番（SONG 画面）が入ります。曲ごとに1つ保存し、LIVE ページのプレイリストから順に演奏できます。読み込むと FM-1 の A–D とループが置き換わります（先に停止）。",
     sfSave: "このソングを書き出す", sfLoad: "ソングファイルを読み込む", sfName: "ソングの名前", sfSaving: "ソングを書き出し中 ", sfSaved: "ソングを書き出しました：",
     sfLoading: "ソングを読み込み中 ", sfLoaded: "ソングを読み込みました：", sfConfirm: "「{name}」を読み込みますか？ FM-1 のセクション A–D とループが置き換わります。",
-    songBadFile: "M-PYRE のソングファイルではありません", plTitle: "プレイリスト", plAdd: "ソングを追加", plSave: "リストを保存", plOpen: "リストを開く",
+    songBadFile: "FEEDBACK 69 のソングファイルではありません", plTitle: "プレイリスト", plAdd: "ソングを追加", plSave: "リストを保存", plOpen: "リストを開く",
     plNext: "次のソング", plAuto: "読み込んだら再生", plEmpty: "ソングを書き出して（ソングとセクション → このソングを書き出す）、ここに追加してください。",
-    plLoad: "読み込む", plUp: "上へ", plDown: "下へ", plRemove: "削除", plBadList: "M-PYRE のプレイリストではありません",
-    tabLive: "LIVE", lvNeeds: "トランスポート・セクション・フィル・エフェクトには FM-1 の M-PYRE が必要です。ミキサーと鍵盤は使えます。",
+    plLoad: "読み込む", plUp: "上へ", plDown: "下へ", plRemove: "削除", plBadList: "FEEDBACK 69 のプレイリストではありません",
+    tabLive: "LIVE", lvNeeds: "トランスポート・セクション・フィル・エフェクトには FM-1 の FEEDBACK 69 が必要です。ミキサーと鍵盤は使えます。",
     lvPlay: "再生", lvStop: "停止", lvRec: "録音", lvRecArm: "録音待機", lvRecFree: "録音：ループ確定", lvUndo: "元に戻す", lvRedo: "やり直す", lvBpm: "BPM", lvTap: "タップ",
     lvSwing: "スイング", lvBar: "小節", lvSong: "ソング", lvLoop: "ループ", lvSongRec: "ソング録音", lvFill: "フィル", lvFillHold: "押す間", lvFillBar: "次の小節フィル",
     lvCpu: "CPU", lvFull: "全画面", lvFullOff: "全画面を終了", lvSections: "セクション", lvSecHint: "タップ：次の小節から再生（停止中はすぐに）。",
@@ -4731,7 +4732,7 @@ const TEXT = {
     dpHelp: "ドラムトラックの音（FM-1 の DRUMS 画面と同じ）：キット、レベルとエフェクト、各パッドの TUNE と DECAY（SOUND ページ）。パターンはシーケンサーで。",
     dpPads: "パッド", dpHear: "押す間：このパッドを鳴らす", dpReset: "全パッドをキットのまま", dpResetAsk: "全パッドの TUNE と DECAY を 0（キットのまま）に戻しますか？",
     dpPadsHelp: "パッドをタップで試聴。TUNE：−8 … +7 半音、DECAY：−4（短い）… +3（長い）、0 はキットのまま。どのキットでも、プロジェクトと各セクションに保存。",
-    dpNeeds: "各パッドの TUNE と DECAY には FM-1 の M-PYRE が必要です（このファームウェアにはありません）。",
+    dpNeeds: "各パッドの TUNE と DECAY には FM-1 の FEEDBACK 69 が必要です（このファームウェアにはありません）。",
     lvxScenes: "シーン", lvxScene: "シーン", lvxStore: "保存", lvxStoreHere: "ここに保存", lvxReplace: "{x} を今の音で置き換えますか？",
     lvxStored: "シーンを保存：", lvxRename: "シーン名", lvxMorph: "モーフ", lvxAtOnce: "すぐ", lvxBar: "小節", lvxBars: "小節",
     lvxWithSounds: "＋音色", lvxWithTempo: "＋テンポ", lvxCross: "クロスフェーダー", lvxNoAB: "先にシーン A と B を保存してください（クロスフェーダー横の 2 つのリスト）。",
@@ -4766,7 +4767,7 @@ const TEXT = {
     foot: "Chrome か Edge で使えます。", iconsCredit: "アイコン: Fukiai（MIT）Hügelton Instruments",
     nomidi: "このブラウザでは使えません。Chrome か Edge で開いてください。",
     denied: "MIDI（SysEx）の使用が許可されませんでした。",
-    nodevice: "M-PYRE が見つかりません。USB で接続して、もう一度押してください。",
+    nodevice: "FEEDBACK 69 が見つかりません。USB で接続して、もう一度押してください。",
     connecting: "接続中", reading: "読み込み中 ", steploading: "ステップを読み込み中 ",
     ready: "接続しました", disconnected: "切断されました", lost: "FM-1 が外されました",
     noreply: "応答がありません", error: "エラー: ", busy: "処理中",
@@ -4790,7 +4791,7 @@ const TEXT = {
     chopOverHint: "— チョップを外すか、短くするか、「スロットに合わせる」を押してください",
     chopKeepHint: "チェックを外したチョップはスロットにも WAV にも入りません。長い録音でも必要な部分だけ選べます。",
     chopHint: "スペース: 再生中に TAP（停止中は再生/停止）· 1–9 0: 試聴 · ダブルクリック: 追加 · ドラッグ: 移動 · ← →: 微調整 · K: 使う/外す · 下のつまみ: 長さ · Del: 削除 · ホイール: ズーム",
-    packTitle: "M-PYRE サウンドパック", packHelp: "soundpack.bin（ギター、ギター2、パームミュート、ベース）を USR1..USR4 に書き込みます。",
+    packTitle: "FEEDBACK 69 サウンドパック", packHelp: "soundpack.bin（ギター、ギター2、パームミュート、ベース）を USR1..USR4 に書き込みます。",
     packLoad: "サウンドパックを書き込む", packBad: "サウンドパックではありません: ", packDone: "サウンドパックを書き込みました ",
     smpTooBig: "大きすぎます", smpDecodeFail: "読み込めません: ", smpUploading: "書き込み中 USR", smpDone: "書き込みました USR",
     smpFail: "サンプルの書き込みに失敗しました: ", smpErased: "消去しました USR",
@@ -4817,7 +4818,7 @@ const TEXT = {
     putDone: "本体に書き込みました: スロット ", storedSlot: "本体に保存しました: スロット ", erasedSlot: "消去しました: スロット ",
     loadedUser: "読み込みました: ", reloaded: "本体で音色が変わったので読み直しました", readingBank: "スロットを読み込み中",
     badEngine: "このファームウェアにないエンジンです: ", flashFail: "書き込みに失敗しました（rc {rc}）",
-    installer: "M-PYRE インストーラー",
+    installer: "FEEDBACK 69 インストーラー",
     offline: "エディタをダウンロード（パソコンでオフライン用：Chrome / Edge で開く）",
     install: "アプリとしてインストール（オフラインで使える・Android も）",
     tabSeq: "シーケンサー", tabTracks: "トラック", tabSettings: "設定",
@@ -4850,9 +4851,9 @@ const TEXT = {
     bkTitle: "バックアップ", bkHelp: "FM-1 の中身をすべて 1 つのファイルに保存します: 今のループ、ソング（セクション A〜D とその並び）、ユーザープリセット、FM6 の音色バンク、サンプル USR1〜4、設定（色、キャリブレーション、ソング、ライト）。復元すると、本体はファイルの状態に戻ります（今の内容は上書きされます）。",
     bkSave: "バックアップを保存", bkLoad: "ファイルから復元", bkSaving: "バックアップ中 ", bkSaved: "バックアップを保存しました",
     bkRestoring: "復元中 ", bkRestored: "復元しました", bkConfirm: "FM-1 の今の内容をすべてこのバックアップで置き換えます。続けますか？",
-    bkBad: "M-PYRE のバックアップファイルではないか、壊れています: ", bkStop: "FM-1 の再生を止めてから、もう一度復元してください。",
+    bkBad: "FEEDBACK 69 のバックアップファイルではないか、壊れています: ", bkStop: "FM-1 の再生を止めてから、もう一度復元してください。",
     bkStale: "本体の内容が途中で変わりました。もう一度バックアップしてください: ", bkRead: "読み取りエラー: ", bkWrite: "書き込みエラー: ", bkRc4: "フラッシュがありません",
-    bkNewer: "新しい M-PYRE のバックアップです。先に FM-1 をアップデートしてから復元してください（何も変更していません）: ",
+    bkNewer: "新しい FEEDBACK 69 のバックアップです。先に FM-1 をアップデートしてから復元してください（何も変更していません）: ",
     system: "システム", firmware: "ファームウェア", sync: "同期", tracksN: "トラック", stepsN: "ステップ数", enginesL: "エンジン",
     smpSlots: "サンプルスロット", userBank: "ユーザープリセット", none: "なし",
     fm6Title: "FM6 の音色（6 オペレーター）", fm6Help: "FM6 エンジンの音色をまるごと編集します。本体のノブ（EDIT の 8 つ）はこの音色の上にかかるマクロです。トラックへ送るとすぐ鳴り、PTCH を回すか別の音を読み込むまでそのトラックの音色になります（プロジェクトは PTCH だけを保存します）。バンク（B1〜B27）に保存すると PTCH で呼び出せます（本体を停止してから）。",
@@ -4866,7 +4867,7 @@ const TEXT = {
     fm6CartTick: "バンクに入れる", fm6Cart: "カートリッジをバンクに保存（{n} 音色 → {b}）", fm6CartFirst: "最初の {n}", fm6CartNone: "なし",
     fm6CartFull: "バンクは最大", fm6CartAsk: "{x} の {n} 音色を {b} に保存します（バンクの残りはそのまま）。よろしいですか？",
     fm6CartOver: "そのうち {k} スロットは使用中で、置き換えられます。", fm6CartStop: "ソングを止めてから保存してください",
-    fm6CartDone: "バンクに保存しました:", fm6CartOld: "この FM-1 のファームウェアではできません（M-PYRE が必要）",
+    fm6CartDone: "バンクに保存しました:", fm6CartOld: "この FM-1 のファームウェアではできません（FEEDBACK 69 が必要）",
     fm6UpWhere: "ユーザープリセットにも追加（FM-1 の PRESETS / SELECT で名前から選べます）:", fm6UpNone: "しない（PTCH で選ぶ）",
     fm6UpFree: "する: 空きスロットに（空き {k}）", fm6UpFrom: "する: {u} から",
     fm6UpAsk: "ユーザープリセット {n} 個を {u} に作ります（各音色の名前で、FM6 の PTCH がそのスロットに）。",
@@ -4891,7 +4892,7 @@ const TEXT = {
     kitNotePair: "{x}: キットを USR3 と USR4 の 2 スロットに分けて入れます（自動）。USR1 と USR2 は楽器（SAMPLE）用に空いたまま。",
     kitNoteOne: "{x}: キット全体を 1 スロットに（約 7 秒）。他のスロットは楽器用に空いたまま。",
     kitReplaces: "今の中身を置き換えます: {x}",
-    kitNo4: "このファームウェアには USR4 がありません（M-PYRE が必要）。",
+    kitNo4: "このファームウェアには USR4 がありません（FEEDBACK 69 が必要）。",
     kitStep3: "FM-1 に送る",
     kitWhereFM1: "FM-1 では: トラック 4（ドラム）→ KIT = {x}。保存したプロジェクトもこのキットを覚えています。",
     smpIntro: "FM-1 に入れる自分の音。スロットは 4 つ（USR1〜USR4）、各約 7 秒。スロットには楽器（トラック 1〜3 の SAMPLE エンジンで鳴らす）か、ドラムキット（「ドラムキット」ページで作る）が入ります。",
@@ -4926,7 +4927,7 @@ const TEXT = {
     /* SLOOP 2.5: DRUM SYNTH */
     tabDrumSynth: "ドラムシンセ", dsTitle: "ドラムシンセ",
     dsHelp: "自分のシンセドラムキット SYN1〜SYN4（ドラムトラックの KIT の最後）。音を選び、値を変えると FM-1 ですぐ鳴ります。「FM-1 に保存」でフラッシュに残ります（ソングを止めて）。値をダブルクリック: 元のキットの値に戻す。",
-    dsOld: "この FM-1 のファームウェアにはドラムシンセがありません（M-PYRE が必要）。",
+    dsOld: "この FM-1 のファームウェアにはドラムシンセがありません（FEEDBACK 69 が必要）。",
     dsFrom: "元のキット:", dsCopy: "コピー", dsBits: "CRUSH", dsHoldS: "S&H", dsOff: "OFF",
     dsStore: "FM-1 に保存", dsUse: "ドラムトラックで使う", dsSave: "ファイルに保存", dsOpen: "ファイルを開く",
     dsPlay: "鳴らす", dsAuto: "変えたら鳴らす",
@@ -4947,13 +4948,13 @@ const TEXT = {
     thDark: "値（5）の色が背景と近すぎます。FM-1 が受け付けません（メニューが読めなくなるため）。",
     thSend: "FM-1 に送る", thRead: "FM-1 から読む", thRemove: "FM-1 から消す",
     thNoDev: "FM-1 をつなぐと送れます。つながなくても作って共有できます。",
-    thOld: "この FM-1 のファームウェアはテーマに対応していません（M-PYRE が必要）。",
+    thOld: "この FM-1 のファームウェアはテーマに対応していません（FEEDBACK 69 が必要）。",
     thShare: "共有", thShareHelp: "この 1 行がテーマのすべてです。コピーしてコメントやメッセージに貼れば、ほかの人が下に貼って使えます。",
     thCopy: "コピー", thApply: "使う", thPasteHint: "SLOOP-THEME-1:… を貼る",
     thSent: "FM-1 に送りました（MENU → COLOR）", thGot: "FM-1 のテーマを読みました", thNone: "FM-1 にテーマはありません",
     thRemoved: "FM-1 からテーマを消しました", thStop: "ソングを止めてから送ってください", thRefused: "FM-1 が受け付けませんでした",
     thCopied: "コピーしました", thBadCode: "テーマのコードではありません", thMine: "FM-1 のテーマ",
-    dsFileBad: "M-PYRE のドラムシンセキットではありません", dsOpenAsk: "{x} を {k} に読み込みます。よろしいですか？", dsOpened: "読み込みました:",
+    dsFileBad: "FEEDBACK 69 のドラムシンセキットではありません", dsOpenAsk: "{x} を {k} に読み込みます。よろしいですか？", dsOpened: "読み込みました:",
     /* SLOOP 2.5: length, piano roll, MIDI files, song */
     lenLabel: "長さ（ステップ）", viewGrid: "グリッド", viewRoll: "ピアノロール",
     midiExport: "MIDI 書き出し", midiImportBtn: "MIDI 読み込み",
@@ -4978,7 +4979,7 @@ const TEXT = {
     songAdd: "追加", songSum: "{n} / {max} 項目、{bars} 小節", songLoop: "最後まで来たら:",
     songLoopOff: "止まる", songLoopOn: "最初に戻る", songRead: "FM-1 から読む", songSend: "FM-1 に送る",
     songUp: "上へ", songDown: "下へ", songDel: "削除",
-    songOld: "この FM-1 のファームウェアではソングを読めません（M-PYRE が必要）。",
+    songOld: "この FM-1 のファームウェアではソングを読めません（FEEDBACK 69 が必要）。",
     songBad: "このソングは送れません（16 項目、1〜64 小節まで）", songRefused: "ソングを止めてから送ってください",
     songSent: "ソングを FM-1 に送りました",
   },
@@ -4987,10 +4988,10 @@ const TEXT = {
     sfTitle: "Songs", sfHelp: "A song file holds the loop playing, the sections A–D and their order (the SONG screen). Keep one per song, and play them one after the other from the LIVE page's playlist. Loading one replaces A–D and the loop on the FM-1 (stop it first).",
     sfSave: "Export this song", sfLoad: "Load a song file", sfName: "The song's name", sfSaving: "Exporting the song ", sfSaved: "Song exported: ",
     sfLoading: "Loading the song ", sfLoaded: "Song loaded: ", sfConfirm: "Load \"{name}\"? The sections A–D and the loop on the FM-1 are replaced.",
-    songBadFile: "Not an M-PYRE song file", plTitle: "playlist", plAdd: "add songs", plSave: "save the list", plOpen: "open a list",
+    songBadFile: "Not a FEEDBACK 69 song file", plTitle: "playlist", plAdd: "add songs", plSave: "save the list", plOpen: "open a list",
     plNext: "next song", plAuto: "play when loaded", plEmpty: "Export your songs (Song & sections → Export this song), then add them here.",
-    plLoad: "load", plUp: "up", plDown: "down", plRemove: "remove", plBadList: "Not an M-PYRE playlist",
-    tabLive: "LIVE", lvNeeds: "Transport, sections, fills and effects need M-PYRE on the FM-1. The mixer and the keys work.",
+    plLoad: "load", plUp: "up", plDown: "down", plRemove: "remove", plBadList: "Not a FEEDBACK 69 playlist",
+    tabLive: "LIVE", lvNeeds: "Transport, sections, fills and effects need FEEDBACK 69 on the FM-1. The mixer and the keys work.",
     lvPlay: "play", lvStop: "stop", lvRec: "rec", lvRecArm: "rec armed", lvRecFree: "rec: close loop", lvUndo: "undo", lvRedo: "redo", lvBpm: "BPM", lvTap: "tap",
     lvSwing: "swing", lvBar: "bar", lvSong: "song", lvLoop: "loop", lvSongRec: "song rec", lvFill: "fill", lvFillHold: "hold", lvFillBar: "fill bar",
     lvCpu: "CPU", lvFull: "full screen", lvFullOff: "exit full screen", lvSections: "sections", lvSecHint: "Tap: plays on the next bar (stopped: at once).",
@@ -5070,7 +5071,7 @@ const TEXT = {
     dpHelp: "The drum track's sound, as the FM-1's DRUMS screen: the kit, its level and effects, and each pad's TUNE and DECAY (its SOUND page). The pattern: Sequencer.",
     dpPads: "pads", dpHear: "Hold: hear this pad", dpReset: "all pads as the kit", dpResetAsk: "Put every pad's TUNE and DECAY back to 0 (as the kit has them)?",
     dpPadsHelp: "Tap a pad to hear it. TUNE: −8 … +7 semitones; DECAY: −4 (short) … +3 (long), 0 as the kit has it. Every kit, kept with the project and each section.",
-    dpNeeds: "Each pad's TUNE and DECAY need M-PYRE on the FM-1 (this firmware does not have them).",
+    dpNeeds: "Each pad's TUNE and DECAY need FEEDBACK 69 on the FM-1 (this firmware does not have them).",
     lvxScenes: "scenes", lvxScene: "scene", lvxStore: "store", lvxStoreHere: "store here", lvxReplace: "Replace {x} with what plays now?",
     lvxStored: "Scene stored: ", lvxRename: "Scene name", lvxMorph: "morph", lvxAtOnce: "at once", lvxBar: "bar", lvxBars: "bars",
     lvxWithSounds: "+ sounds", lvxWithTempo: "+ tempo", lvxCross: "crossfader", lvxNoAB: "Store scenes A and B first (the two lists beside the crossfader).",
@@ -5105,7 +5106,7 @@ const TEXT = {
     foot: "Works in Chrome or Edge.", iconsCredit: "Icons: Fukiai (MIT), Hügelton Instruments",
     nomidi: "This browser cannot do it. Open the page in Chrome or Edge.",
     denied: "MIDI (SysEx) access was not allowed.",
-    nodevice: "M-PYRE not found. Connect the FM-1 by USB and press Connect again.",
+    nodevice: "FEEDBACK 69 not found. Connect the FM-1 by USB and press Connect again.",
     connecting: "Connecting", reading: "Reading ", steploading: "Reading steps ",
     ready: "Connected", disconnected: "Disconnected", lost: "The FM-1 was unplugged",
     noreply: "No reply from the device", error: "Error: ", busy: "Busy",
@@ -5129,7 +5130,7 @@ const TEXT = {
     chopOverHint: "— untick chops, shorten them, or press Fit to slot",
     chopKeepHint: "Unticked chops go neither to the slot nor to the WAVs: from a long recording, keep only what you want.",
     chopHint: "space: TAP while it plays (play/stop when stopped) · 1–9 0: listen · double-click: add · drag: move · ← →: nudge · K: keep / leave out · bottom handle: length · Del: remove · wheel: zoom",
-    packTitle: "M-PYRE sound pack", packHelp: "Writes soundpack.bin (guitar, guitar 2, palm mutes, bass) into USR1..USR4. The guitar, palm and bass presets play these slots.",
+    packTitle: "FEEDBACK 69 sound pack", packHelp: "Writes soundpack.bin (guitar, guitar 2, palm mutes, bass) into USR1..USR4. The guitar, palm and bass presets play these slots.",
     packLoad: "Install sound pack", packBad: "Not a sound pack: ", packDone: "Sound pack installed ",
     smpTooBig: "too large", smpDecodeFail: "Cannot read: ", smpUploading: "Uploading USR", smpDone: "Uploaded USR",
     smpFail: "Sample upload failed: ", smpErased: "Erased USR",
@@ -5156,7 +5157,7 @@ const TEXT = {
     putDone: "Written to the device: slot ", storedSlot: "Stored on the device: slot ", erasedSlot: "Erased slot ",
     loadedUser: "Loaded ", reloaded: "The sound changed on the device: read again", readingBank: "Reading the slots",
     badEngine: "This firmware has no such engine: ", flashFail: "Write failed (rc {rc})",
-    installer: "M-PYRE installer",
+    installer: "FEEDBACK 69 installer",
     offline: "Download the editor (offline on a computer: open it in Chrome or Edge)",
     install: "Install the app (works offline, Android too)",
     tabSeq: "Sequencer", tabTracks: "Tracks", tabSettings: "Settings",
@@ -5189,7 +5190,7 @@ const TEXT = {
     bkTitle: "Backup", bkHelp: "Everything on the FM-1 in one file: the loop you are working on, the song (its sections A–D and their order), the user presets, the FM6 patch bank, the samples USR1–USR4 and the settings (colours, calibration, the song, the lights). Restoring puts the FM-1 back as it was in the file (what is on it now is replaced).",
     bkSave: "Save a backup", bkLoad: "Restore from a file", bkSaving: "Backing up ", bkSaved: "Backup saved",
     bkRestoring: "Restoring ", bkRestored: "Restored", bkConfirm: "Replace everything on the FM-1 with this backup?",
-    bkBad: "Not an M-PYRE backup, or damaged: ", bkStop: "Stop the FM-1 (PLAY), then restore again.",
+    bkBad: "Not a FEEDBACK 69 backup, or damaged: ", bkStop: "Stop the FM-1 (PLAY), then restore again.",
     bkStale: "The FM-1 changed during the backup; back up again: ", bkRead: "Read error: ", bkWrite: "Write error: ", bkRc4: "No flash",
     bkNewer: "This backup comes from a newer M-PYRE: update the FM-1 first, then restore. Nothing was changed: ",
     system: "System", firmware: "Firmware", sync: "Sync", tracksN: "Tracks", stepsN: "Steps", enginesL: "Engines",
@@ -5292,7 +5293,7 @@ const TEXT = {
     thSent: "Sent to the FM-1 (MENU → COLOR)", thGot: "Read the FM-1's theme", thNone: "No theme on the FM-1",
     thRemoved: "Theme removed from the FM-1", thStop: "Stop the song first, then send", thRefused: "The FM-1 refused it",
     thCopied: "Copied", thBadCode: "That is not a theme line", thMine: "The FM-1's theme",
-    dsFileBad: "Not an M-PYRE drum synth kit", dsOpenAsk: "Load {x} into {k}?", dsOpened: "Loaded:",
+    dsFileBad: "Not a FEEDBACK 69 drum synth kit", dsOpenAsk: "Load {x} into {k}?", dsOpened: "Loaded:",
     /* SLOOP 2.5: length, piano roll, MIDI files, song */
     lenLabel: "Length (steps)", viewGrid: "Grid", viewRoll: "Piano roll",
     midiExport: "Export MIDI", midiImportBtn: "Import MIDI",
@@ -6957,7 +6958,7 @@ function midiExport() {
   const len = stepLen(), div = curDiv(), tr = dev.sel || 0, drum = isDrum();
   const notes = drum && drumGrid() && dev.dstepsOk ? SMF.fromDrums(dev.dsteps, len, div) : SMF.fromSteps(dev.steps, len, div);
   if (!notes.length) { sayK("midiEmpty"); return; }
-  downloadBytes(`sloop-track${tr + 1}.mid`, SMF.write(notes, { bpm: gBpm(), ch: drum ? 9 : tr, name: `M-PYRE track ${tr + 1}` }));
+  downloadBytes(`sloop-track${tr + 1}.mid`, SMF.write(notes, { bpm: gBpm(), ch: drum ? 9 : tr, name: `FEEDBACK 69 track ${tr + 1}` }));
   sayK("midiSaved", String(notes.length));
 }
 let MI = null;                                           /* the file being imported: {name, smf, src} */
@@ -9874,7 +9875,7 @@ function bkReport(e) {
 $("bk-save").addEventListener("click", () => op(async () => {
   try {
     const arc = await backupCapture(rq, dev.info, bkProgress("bkSaving"));
-    download(`M-PYRE-backup-${today()}.json`, arc);
+    download(`FEEDBACK 69-backup-${today()}.json`, arc);
     sayK("bkSaved");
   } catch (e) { bkReport(e); } finally { $("bk-prog").hidden = true; }
 }));
@@ -11445,7 +11446,7 @@ function lvxRecStop() {
   try { r.src.disconnect(); r.node.disconnect(); r.stream.getTracks().forEach((x) => x.stop()); r.ctx.close(); } catch (e) { /* gone */ }
   if (r.n) {
     const d = new Date(), stamp = `${today()}-${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}`;
-    downloadBytes(`M-PYRE-live-${stamp}.wav`, LVX.wav(r.chunks, r.ctx.sampleRate, 2));
+    downloadBytes(`FEEDBACK 69-live-${stamp}.wav`, LVX.wav(r.chunks, r.ctx.sampleRate, 2));
     sayK("lvxRecSaved", LVX.clock(Date.now() - r.t0));
   }
   lvxRenderTools();

@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Copyright (C) 2026 History Of Sky (M-PYRE) */
+/* Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) */
 /* M-PYRE: the LIVE view's groups (guitar track playing) and the TRACKS screen to PPM */
 #include <stdint.h>
 static uint32_t host_slots[4u * 0x14000u / 4u];

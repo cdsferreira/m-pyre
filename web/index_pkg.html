@@ -2,11 +2,12 @@
 <!-- SPDX-License-Identifier: GPL-3.0-only
      Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
      Copyright (C) 2026 History Of Sky (M-PYRE) -->
+<!-- Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>M-PYRE installer</title>
+<title>FEEDBACK 69 installer</title>
 <!--PWA--><link rel="manifest" href="../m-pyre.webmanifest"><meta name="theme-color" content="#080000"><link rel="icon" href="../icon-192.png"><!--/PWA-->
 <style>
   @font-face { font-family: "Barlow Condensed"; font-weight: 600; src: /*FONT*/local("Barlow Condensed SemiBold"); font-display: swap; }
@@ -57,7 +58,7 @@
 </head>
 <body>
 <main>
-  <div class="hero"><!--LOGO--><div><p class="name">M-PYRE</p><p class="by">by History Of Sky</p></div></div>
+  <div class="hero"><!--LOGO--><div><p class="name">FEEDBACK 69</p><p class="by">based on M-PYRE by History Of Sky</p></div></div>
   <div class="strip"><i></i><i></i><i></i><i></i></div>
   <!--STUDIO_GUIDE-->
   <!--BANNER-->
@@ -91,13 +92,13 @@
     <a href="https://github.com/kurogedelic/FM-1-transporter" target="_blank" rel="noopener">FM-1-transporter</a></p>
   <p class="small" data-t="back"></p>
   <p class="small"><a href="https://www.m-vave.com/download" target="_blank" rel="noopener">www.m-vave.com/download</a></p>
-  <p class="small">M-PYRE is made by History Of Sky. It is based on <a href="https://github.com/isod89/sloop-fm1" target="_blank" rel="noopener">SLOOP</a> by isod89
+  <p class="small">FEEDBACK 69 is based on M-PYRE by History Of Sky, itself based on <a href="https://github.com/isod89/sloop-fm1" target="_blank" rel="noopener">SLOOP</a> by isod89
     and on <a href="https://github.com/hugelton/Felucca" target="_blank" rel="noopener">Felucca</a> by Leo Kuroshita (@kurogedelic), <a href="https://hugelton.com" target="_blank" rel="noopener">Hügelton Instruments</a>;
     the HYBRID synth voice is from Clipper by 3dSam.
     Hold OCT− alone while switching on for USB rescue.<br>
     Guitar and bass samples, cabinet IRs and artwork: © History Of Sky, CC BY 4.0. Drum samples: CC0 1.0. Piano, vibes and strings: Versilian Studios VSCO-2 CE and VCSL (CC0 1.0).
     Font: Barlow Condensed (Jeremy Tribby, SIL OFL 1.1).<br>
-    M-VAVE and FM-1 are trademarks of their respective owners; M-PYRE is not affiliated with them.<br>
+    M-VAVE and FM-1 are trademarks of their respective owners; FEEDBACK 69 is not affiliated with them.<br>
     <span data-t="license"></span> <a href="/*REPO*/" target="_blank" rel="noopener">/*REPO_SHORT*/</a></p>
 </main>
 <script type="module">
@@ -110,21 +111,21 @@ const TEXT = {
     step2: "The sound pack (the guitars, palm mutes and bass) is written right after the firmware, when the FM-1 does not have it yet. The drums are in the firmware.",
     intro: "Connect the FM-1 by USB. (Works in Chrome or Edge.)",
     warn: "Do not unplug the USB cable while writing.",
-    install: "Install M-PYRE", other: "",
+    install: "Install FEEDBACK 69", other: "",
     editor: "Editor (after installing: the sound pack, sounds, sequences, backups)",
-    emu: "No FM-1 at hand? Try M-PYRE in your browser (emulator)",
+    emu: "No FM-1 at hand? Try FEEDBACK 69 in your browser (emulator)",
     edOffline: "Download the editor to use it without internet on a computer (open the file in Chrome or Edge)",
     appInstall: "Install the app (the editor and the installer offline, Android too)",
     direct: "Connect the USB cable directly to the computer. No probe or Transporter is needed.",
     brick: "If an install fails and the FM-1 no longer starts, recovering it needs a Transporter:",
-    beta: "M-PYRE is custom firmware, made by a band in its spare time. History Of Sky accepts no responsibility if your FM-1 is damaged or misbehaves because of it. Use it at your own risk.",
+    beta: "FEEDBACK 69 is custom firmware, a personal project based on M-PYRE. Neither its maker nor History Of Sky accepts any responsibility if your FM-1 is damaged or misbehaves because of it. Use it at your own risk.",
     nomidi: "This browser cannot do it. Open the page in Chrome or Edge.", loadfail: "Could not load: ",
     start: "Starting", verify: "Verifying", loader: "Switching to update mode", write: "Writing",
-    reboot: "Restarting", done: "Done. M-PYRE and its sound pack are on the FM-1.", stopped: "Stopped. Replug the USB cable and press Install again.",
-    packWait: "Waiting for M-PYRE to start", packWrite: "Writing the sound pack ", packHave: "The sound pack is already on the FM-1. ",
-    packAsk: "The FM-1's sample slots USR1 to USR4 hold other samples ({names}). Replace them with M-PYRE's sound pack (guitars, palm mutes, bass)? Without it the guitar and bass sounds are silent.",
+    reboot: "Restarting", done: "Done. FEEDBACK 69 and its sound pack are on the FM-1.", stopped: "Stopped. Replug the USB cable and press Install again.",
+    packWait: "Waiting for FEEDBACK 69 to start", packWrite: "Writing the sound pack ", packHave: "The sound pack is already on the FM-1. ",
+    packAsk: "The FM-1's sample slots USR1 to USR4 hold other samples ({names}). Replace them with FEEDBACK 69's sound pack (guitars, palm mutes, bass)? Without it the guitar and bass sounds are silent.",
     packKept: "Done. Your samples were kept: install the sound pack later in the editor (samples > Install sound pack).",
-    packFail: "M-PYRE is installed, but the sound pack could not be written: open the editor and press Install sound pack (samples page). ",
+    packFail: "FEEDBACK 69 is installed, but the sound pack could not be written: open the editor and press Install sound pack (samples page). ",
     error: "Error: ",
     denied: "MIDI (SysEx) access was not allowed. Allow MIDI in the site settings (address bar) and press Install again.",
     notfound: "FM-1 not found. Check the USB cable (a data cable), close other apps that use MIDI, and press Install again.",
@@ -207,7 +208,7 @@ window.addEventListener("beforeunload", (e) => { if (writing) { e.preventDefault
         }
       } catch (e) { log(`sound pack: ${e.message}`); }
     }
-    say(`M-PYRE ${meta.version}`);
+    say(`FEEDBACK 69 ${meta.version}`);
     lockAll(writing);
   } catch (e) { sayK("loadfail", e.message); }
 })();
@@ -225,7 +226,7 @@ const step = (k, a) => {
 
 /*PACK-BEGIN*/
 /* M-PYRE: the sound pack into USR1..USR4 right after the firmware, through the editor's protocol (EP, editor.html):
-   M-PYRE is found once it has started; slots that already hold the pack are left alone; other samples there are
+   FEEDBACK 69 is found once it has started; slots that already hold the pack are left alone; other samples there are
    replaced only when the player agrees. -> "done", "packKept", or throws */
 const SLOT_NAME = (h) => String.fromCharCode(...h.subarray(8, 16)).replace(/\0.*$/, "");
 async function packConnect(midi) {
@@ -236,14 +237,14 @@ async function packConnect(midi) {
       if (pr.input.open) await pr.input.open().catch(() => {});
       try {
         const info = EP.parse[EP.CMD.INFO](await l.request(EP.req.info(), { timeout: 500, retries: 2, quiet: true }));
-        if (/M-PYRE/i.test(info.version || "")) return { link: l, input: pr.input };
+        if (/M-PYRE|FEEDBACK 69/i.test(info.version || "")) return { link: l, input: pr.input };
       } catch (e) { /* not yet */ }
       l.close();
       pr.input.onmidimessage = null;
     }
     await new Promise((r) => setTimeout(r, 1000));
   }
-  throw new Error("M-PYRE did not answer");
+  throw new Error("FEEDBACK 69 did not answer");
 }
 async function installPack(midi) {
   sayK("packWait");

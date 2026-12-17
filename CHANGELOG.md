@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## FEEDBACK 69 1.0
+
+FEEDBACK 69, based on M-PYRE 1.0.3: the late-sixties firmware. Its own name, boot screen (drawn by
+`tools/gen_fb69_art.py`), ABOUT page and USB name (the editor and the installers find FEEDBACK 69 and M-PYRE).
 
 - **Two pedals:** ROUND, a sixties two-transistor fuzz that cleans up with VOL or a soft touch, and OCTFZ, an octave-up
   fuzz (each note with its own octave, then driven: notes ringing together stay clear; it takes two voices a note).

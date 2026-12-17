@@ -1,4 +1,10 @@
-# M-PYRE licensing
+# FEEDBACK 69 licensing
+
+FEEDBACK 69 is a modified version of M-PYRE by History Of Sky, under the same licences. Files changed for it say so
+in their header ("Modified for FEEDBACK 69 by cdsferreira, 2026"); files written for it carry "Copyright (C) 2026
+cdsferreira (FEEDBACK 69)". The changes are listed in `CHANGELOG.md` (FEEDBACK 69 1.0). Its boot screen
+(`assets/feedback69/splash.png`, drawn by `tools/gen_fb69_art.py`) is GPL-3.0 like the code. The Mellotron's flute
+notes are from Versilian Studios VSCO-2 CE (CC0).
 
 M-PYRE is free software. It is based on [SLOOP](https://github.com/isod89/sloop-fm1) by isod89, which is based on
 [Felucca](https://github.com/hugelton/Felucca) by Leo Kuroshita / Hügelton Instruments. Its **code** is licensed under
@@ -8,6 +14,7 @@ the GNU General Public License, version 3 only (`GPL-3.0-only`, full text in `LI
 - Copyright (C) 2026 isod89 and the SLOOP contributors (SLOOP)
 - Copyright (C) 2026 3dSam (Clipper: the HYBRID voice, `firmware/src/eng_hybrid.c`, `firmware/src/hybrid_patches.h`)
 - Copyright (C) 2026 History Of Sky (M-PYRE)
+- Copyright (C) 2026 cdsferreira (FEEDBACK 69)
 
 Files changed for M-PYRE say so in their header ("Modified for M-PYRE by History Of Sky, 2026"); files written for
 it carry History Of Sky's copyright. [CHANGELOG.md](CHANGELOG.md) lists what changed from SLOOP 2.8.1.

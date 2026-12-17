@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only
  * Copyright (C) 2026 Leo Kuroshita (@kurogedelic), Hügelton Instruments
  * Modified for M-PYRE by History Of Sky, 2026 (CHANGELOG.md) */
+/* Modified for FEEDBACK 69 by cdsferreira, 2026 (CHANGELOG.md) */
 /* SLOOP menu (HOME held), in sections as the pages are (2.4): SCREEN (COLOR, ZOOM, KNOB ACCEL (2.7)), LIGHTS (LIGHTS, KEYS, NOTES),
  * AUDIO (LOWCUT, USB AUDIO, USB SERIAL (FELUCCA_CDC builds only), USB RATE (2.7 beta)), SEQ (2.7.1: STEP ADVANCE, DRUM PREVIEW), SYSTEM (2ND CORE (dualcore), HARDWARE CALIBRATION, LEARN CLEAR (2.6), ABOUT).
  * SELECT goes to the section before / after (stopping at the ends), KNOB 1..4 set the section's settings in order (the knob's colour marks
@@ -138,13 +139,15 @@ UI_SMALL static void draw_menu(void)
         cv_begin(240, pass ? 95u : 124u, C_BLACK);
         cv_oy = pass ? -124 : 0;
         if (ui.menu == 2) {
-            cv_text(4, 4, &FONT_L, "M-PYRE", C_WHITE);
-            cv_rect(112, 10, 8, 4, TE_COL[0]), cv_rect(112, 16, 12, 4, TE_COL[1]);   /* the sail, in the fire colours */
-            cv_rect(112, 22, 16, 4, TE_COL[2]), cv_rect(112, 28, 20, 4, TE_COL[3]);
-            cv_text(4, 36, &FONT_S, "BY HISTORY OF SKY", C_AMB);
+            {
+                int32_t x = cv_text(4, 4, &FONT_L, "FEEDBACK 69", C_WHITE) + 8;   /* (FEEDBACK 69) */
+                cv_rect(x, 10, 8, 4, TE_COL[0]), cv_rect(x, 16, 12, 4, TE_COL[1]);   /* the sail, in the fire colours */
+                cv_rect(x, 22, 16, 4, TE_COL[2]), cv_rect(x, 28, 20, 4, TE_COL[3]);
+            }
+            cv_text(4, 36, &FONT_S, "BASED ON M-PYRE BY HISTORY OF SKY", C_AMB);
             cv_text(4, 54, &FONT_S, FELUCCA_VERSION, C_HI);
             cv_text(236 - text_w(&FONT_S, __DATE__), 54, &FONT_S, __DATE__, C_GRAY);   /* build date */
-            cv_text(4, 72, &FONT_S, "BASED ON SLOOP (ISOD89) + FELUCCA", C_HI);
+            cv_text(4, 72, &FONT_S, "AND ON SLOOP (ISOD89) + FELUCCA", C_HI);
             cv_text(cv_text(4, 88, &FONT_S, "LEO KUROSHITA", C_HI) + 8, 88, &FONT_S, "@KUROGEDELIC", C_AMB);
             cv_text(4, 104, &FONT_S, "H\xDCGELTON INSTRUMENTS", C_AMB);   /* Latin-1 U-umlaut */
 #if FELUCCA_CPU1
