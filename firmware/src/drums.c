@@ -26,13 +26,14 @@
 #define DRUM_USR (DRUM_SAMPLED + DS_NKITS)
 #define DRUM_PAIR (DRUM_USR + SMP_USER_SLOTS)   /* USR3+4: one kit in two slots (the editor splits it), ~15 s */
 #define DRUM_SYN (DRUM_PAIR + 1u)                /* SLOOP 2.5: SYN1..SYN4, your synthesised kits (drum_synth.c dsu) */
-#define DRUM_KITS (DRUM_SYN + DSU_N)
+#define DRUM_60S (DRUM_SYN + DSU_N)              /* M-PYRE: 60S KIT, the sampled kit as a sixties kit (drum_on, drums_mix) */
+#define DRUM_KITS (DRUM_60S + 1u)
 static const char *const DRUM_KIT_NAMES[] = {"HEAVY KIT", "DEEP", "TIGHT", "BRIGHT", "DUST", DS_KIT_NAME_LIST,
                                              "USR1", "USR2", "USR3", "USR4", "USR3+4",
-                                             "SYN1", "SYN2", "SYN3", "SYN4"};
+                                             "SYN1", "SYN2", "SYN3", "SYN4", "60S KIT"};
 static const char *const DRUM_KIT_STYLES[] = {"METAL", "SOFT", "PUNCHY", "BRIGHT", "DUSTY", DS_KIT_STYLE_LIST,
                                               "YOUR KIT", "YOUR KIT", "YOUR KIT", "YOUR KIT", "BIG KIT",
-                                              "YOUR SYNTH", "YOUR SYNTH", "YOUR SYNTH", "YOUR SYNTH"};
+                                              "YOUR SYNTH", "YOUR SYNTH", "YOUR SYNTH", "YOUR SYNTH", "SIXTIES"};
 _Static_assert(sizeof(DRUM_KIT_NAMES) / sizeof(DRUM_KIT_NAMES[0]) == DRUM_KITS, "a name per kit");
 static uint32_t drum_kit(void) { return (uint32_t)clamp(TDRUM->p[P_E0], 0, DRUM_KITS - 1); }
 #define DRUM_DEFAULT_KIT 0u             /* M-PYRE: power-on, History Of Sky's kit */
@@ -180,6 +181,12 @@ static inline int32_t drum_vapply(uint32_t k, int32_t s)
 static const uint8_t DK_SMP[4] = {87, 100, 113, 126};   /* a sample's DECAY -4 .. -1: -60 dB in 0.4, 0.8, 1.6, 3.2 s
                                                         * (M-PYRE: was 60 .. 500 ms - -1 cut most of a crash at once) */
 #define DRUM_CLICK(n) ((n) == 76u || (n) == 77u)    /* (the click's wood block: no lane, never tuned) */
+/* M-PYRE 60S KIT: the sampled kit as a sixties kit - smaller drums tuned up (a 20" kick, a 14" snare, 12" / 14" toms),
+ * thinner, darker cymbals that ring shorter, and a top end like tape's (drums_mix: a one-pole low-pass, ~7 kHz).
+ * Per lane: semitones, and the DECAY used while the sound's own DECAY is 0 (-4 .. -1 as DK_SMP, 0 = the sample's) */
+static const int8_t K60_SEMI[DRUM_LANES] = {3, 2, 2, 1, 1, 1, -1, -1, 4, 4, 3, -2, -2, -2, 0, 0};
+static const int8_t K60_DEC[DRUM_LANES] = {0, 0, 0, 0, -1, 0, -1, -1, 0, 0, 0, -2, -2, -2, 0, 0};
+#define K60_LP 21000             /* the low-pass, Q15: ~7 kHz */
 static uint32_t lane_of_note(uint32_t note);
 static int drum_tweaked(void)
 {
@@ -356,12 +363,12 @@ static void drum_on(uint32_t note, uint32_t vel)
         drums.hits |= (uint16_t)(1u << lane_of_note(note));
     if (note == 35u || note == 36u)
         drums.kick = 1;                             /* (DUCK) */
-    if (kit >= DRUM_SYN) {                          /* SYN1..SYN4: your synthesised kit */
+    if (kit >= DRUM_SYN && kit != DRUM_60S) {       /* SYN1..SYN4: your synthesised kit */
         const dsu_kit_t *u = dsu_kit(kit - DRUM_SYN);
         drum_synth_on(note, vel, kit, u->s, u->crush, 1);
         return;
     }
-    if (kit >= DRUM_USR) {                          /* a user kit: the lane's sound, as its note (the hat choke) */
+    if (kit >= DRUM_USR && kit != DRUM_60S) {       /* a user kit: the lane's sound, as its note (the hat choke) */
         if (note == 76u || note == 77u)
             return;                                 /* (the click's wood block: not a lane) */
         note = LANE_NOTE[lane_of_note(note)];
@@ -374,7 +381,7 @@ static void drum_on(uint32_t note, uint32_t vel)
         }
         if (zid < 0)
             return;                                 /* (an empty slot, or no sound on this lane) */
-    } else if (kit >= DRUM_SAMPLED) {               /* synthesised kit */
+    } else if (kit >= DRUM_SAMPLED && kit != DRUM_60S) {   /* synthesised kit */
         drum_synth_on(note, vel, kit, DS_KITS[kit - DRUM_SAMPLED].s, DS_KITS[kit - DRUM_SAMPLED].crush, 1);
         return;
     }
@@ -429,14 +436,17 @@ static void drum_on(uint32_t note, uint32_t vel)
     {
         uint32_t vi = (uint32_t)(v - drums.v);
         uint32_t ln = lane_of_note(v->note), tw = !DRUM_CLICK(v->note);
-        int32_t shift = kit == 1u ? (note <= 36u ? -5 : -2) : kit == 3u ? 2 : kit == 4u ? -1 : 0;
+        int32_t shift = kit == 1u ? (note <= 36u ? -5 : -2) : kit == 3u ? 2 : kit == 4u ? -1 : 0, dec;
         drums.kit[vi] = (uint8_t)kit;
         drums.synth[vi] = 0;
         drum_vgain(vi, v->note);
         drums.filter[vi] = 0;
         drums.env[vi] = 32767;
         drums.denv[vi] = 32767 << 12;               /* (2.7) DECAY below 0: a fade to -60 dB in 60 .. 500 ms (DK_SMP) */
-        drums.dk[vi] = tw && drum_dec[ln] < 0 ? DECAY_K[DK_SMP[drum_dec[ln] + 4]] : 0u;
+        dec = kit == DRUM_60S && !drum_dec[ln] ? K60_DEC[ln] : drum_dec[ln];   /* (M-PYRE 60S KIT: its own) */
+        if (kit == DRUM_60S && tw)
+            shift = K60_SEMI[ln];
+        drums.dk[vi] = tw && dec < 0 ? DECAY_K[DK_SMP[dec + 4]] : 0u;
         shift = shift * 16 + (tw ? drum_tune[ln] * 16 : 0);    /* (2.7) TUNE: the sound's semitones */
         if (shift) {
             const smp_zone_t *z = drum_zone_of(v);
@@ -535,6 +545,9 @@ static inline void drums_mix(int32_t *ml, int32_t *mr, int32_t *rev, int32_t *dl
                 drums.filter[k] += (s - drums.filter[k]) >> (drums.kit[k] == 1u ? 2 : 1);
                 s = drums.filter[k];
                 if (drums.kit[k] == 4u) s = (s >> 8) * 256;
+            } else if (drums.kit[k] == DRUM_60S) {   /* M-PYRE 60S KIT: the tape's top end */
+                drums.filter[k] += mulq15(s - drums.filter[k], K60_LP);
+                s = drums.filter[k];
             } else if (drums.kit[k] == 2u) {
                 s = mulq15(s, drums.env[k]);
                 drums.env[k] -= (drums.env[k] >> 11) + 1;

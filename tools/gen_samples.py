@@ -94,6 +94,10 @@ EXTRA_PRESETS = [
      ("P_AMP", 5, "P_TRANS", -24, "P_AGAIN", 72, "P_ATREB", 72)),
     ("BASSL", "HEAVY BASS", [0, 0, 0, 1, 127, 0, 0, 0], (0, 120, 30, 34), 1, (0, 0, 0, 0),
      ("P_AMP", 5, "P_TRANS", -24, "P_AGAIN", 104, "P_ATREB", 88)),
+    # M-PYRE: a sixties bass - the pick bass with the tone knob half closed (as old flatwounds: round, a thump, no
+    # clank), the amp's mids pushed and a little grit, the notes a bit shorter
+    ("BASSL", "60S BASS", [0, 0, 0, 1, 127, 0, 0, 0], (0, 110, 16, 30), 1, (0, 0, 0, 0),
+     ("P_AMP", 5, "P_TRANS", -24, "P_AGAIN", 36, "P_ATREB", 38, "P_AMID", 76)),
 ]
 
 # M-PYRE's kit without a china (a sixties kit has none; 15 KB of flash): its lane plays Crash 2, 3 semitones lower

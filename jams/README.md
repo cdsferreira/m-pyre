@@ -3,6 +3,9 @@
 Six backing tracks, drums and bass, in late-sixties styles. The parts are original: no riff, bass line or title of a
 record is used. Each is a whole form (four sections and their order) that goes round until you stop it.
 
+The drums play the **60S KIT** and the bass is **60S BASS** (both need this firmware: an older one has no 60S KIT and
+plays its last kit, SYN4, instead).
+
 | File | Style | Key | Tempo | Play with | Guitar loaded on track 1 |
 | --- | --- | --- | --- | --- | --- |
 | [SLOW BURN](01-SLOW-BURN.sloopsong) | Slow 12/8 blues | A | 62 | A minor pentatonic / A blues | PLEXI GTR |

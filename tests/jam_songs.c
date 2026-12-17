@@ -52,11 +52,9 @@ static void build(const jm_t *j, uint32_t s)
         trk[0].p[j->par[i][0]] = j->par[i][1];
     preset(&trk[1], "CLEAN GTR");                      /* .. and a clean one for the chords */
     trk[1].p[P_REV] = 26;
-    preset(&trk[2], "PICK BASS");                      /* a round, warm bass: little pick, few highs */
-    trk[2].p[P_ATREB] = 40;
-    trk[2].p[P_AGAIN] = 30;
+    preset(&trk[2], "60S BASS");                       /* round, thumping: as old flatwounds through a valve amp */
     trk[2].p[P_SGATE] = 118;
-    trk[2].p[P_LEVEL] = 97;
+    trk[2].p[P_LEVEL] = 106;
     for (k = 0; k < 3u; k++)
         trk[k].p[P_SLEN] = j->slen, trk[k].p[P_SDIV] = j->div;
     for (i = 0; i < j->slen; i++) {
@@ -75,7 +73,7 @@ static void build(const jm_t *j, uint32_t s)
             if ((c->on[i] >> k) & 1u)
                 dstep_set(&TDRUM->dstep[i], k, (c->lvl[i] >> (2u * k)) & 3u, 0);
     }
-    TDRUM->p[P_E0] = 1;                                /* DEEP: the kit at its softest */
+    TDRUM->p[P_E0] = DRUM_60S;                         /* 60S KIT: smaller drums, darker cymbals, a tape top */
     for (k = 0; k < NTRK; k++)                         /* (MUTE=bits: stems, to set the mix) */
         trk[k].p[P_MUTE] = getenv("MUTE") ? (atoi(getenv("MUTE")) >> k) & 1 : 0;
     song.sel = 0;

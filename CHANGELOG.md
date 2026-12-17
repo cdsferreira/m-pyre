@@ -19,6 +19,9 @@
   mutes) played through TAPE, a new knob of the SAMPLE engine: each key its own tape (a little off pitch, its own wow
   and flutter, a start that comes up to speed) and 8 seconds of tape. Install the new sound pack for it; the SAMPLE
   engine's SET has a new value, FLUTE.
+- **60S KIT** (last in the drum kit list): the HEAVY KIT's samples as a sixties kit - smaller drums tuned up, thinner
+  and darker cymbals that ring shorter, a top end like tape's. **60S BASS**: the pick bass round and thumping, as old
+  flatwounds through a valve amp.
 - **Fixed:** the OCT pedal switched while a key was down left its octave sounding.
 - **The china is gone** from the HEAVY KIT (15 KB of flash): its lane is CRASH 3, Crash 2 three semitones lower.
 

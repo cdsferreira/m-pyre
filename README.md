@@ -51,7 +51,7 @@ guitar performances on the knobs: bend, vibrato, palm mute, whammy, wah. Write a
 ## Features
 
 - **Guitar and bass, sampled:** History Of Sky's DI guitar, palm mutes and picked bass, tuned and looped. Presets:
-  CLEAN GTR, PLEXI GTR, HI-GAIN, FUZZ GTR, LEAD GTR, PALM MUTE, DI GUITAR, PICK BASS, DRIVE BASS, HEAVY BASS.
+  CLEAN GTR, PLEXI GTR, HI-GAIN, FUZZ GTR, LEAD GTR, PALM MUTE, DI GUITAR, PICK BASS, DRIVE BASS, HEAVY BASS, 60S BASS.
 - **From idea to song:** four tracks to record on — drums, bass, rhythm guitar, lead — with the step sequencer, song
   mode and sections A–D to turn a riff into a song.
 - **Five amps** drawn on the screen (CLEAN, PLEXI, HIGH, LEAD, BASS) with GAIN, BASS, MID, TREB, presence and a

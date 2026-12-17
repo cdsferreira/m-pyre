@@ -3004,7 +3004,7 @@ function makeMockDevice(opt = {}) {
     D("LEVEL", F.PCT, 0, 127, 100),                  /* M-PYRE: the reverb's level */
   ];
   /* the drum track's P_E0: its kit (drums.c DRUM_KIT_NAMES; 5 = 808, the power-on kit) */
-  const KIT = E("KIT", ["HEAVY KIT", "DEEP", "TIGHT", "BRIGHT", "DUST", "808", "909", "606", "80S", "VINTAGE", "TRAP", "INDUSTR", "USR1", "USR2", "USR3", "USR4", "USR3+4", "SYN1", "SYN2", "SYN3", "SYN4"], 0);   /* (M-PYRE: the synthesised kits trimmed) */
+  const KIT = E("KIT", ["HEAVY KIT", "DEEP", "TIGHT", "BRIGHT", "DUST", "808", "909", "606", "80S", "VINTAGE", "TRAP", "INDUSTR", "USR1", "USR2", "USR3", "USR4", "USR3+4", "SYN1", "SYN2", "SYN3", "SYN4", "60S KIT"], 0);   /* (M-PYRE: the synthesised kits trimmed; 60S KIT) */
   /* a GM note -> its drum lane (drums.c LANE_OF_GM: 35..81) */
   const LANE_OF_GM = [0, 0, 2, 1, 2, 2, 10, 3, 10, 5, 9, 4, 9, 8, 11, 8, 6, 13, 7, 3, 11, 7, 12, 13, 6, 8, 9, 8, 8, 9,
     8, 9, 7, 7, 3, 3, 7, 7, 3, 3, 2, 2, 2, 9, 9, 7, 7];

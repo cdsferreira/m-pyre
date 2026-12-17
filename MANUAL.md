@@ -66,7 +66,7 @@ PRESETS lists the sounds by group:
 | Group | Sounds |
 | --- | --- |
 | GTR | CLEAN GTR, PLEXI GTR, HI-GAIN, FUZZ GTR, LEAD GTR, PALM MUTE, DI GUITAR |
-| BASS | PICK BASS, DRIVE BASS, HEAVY BASS, and synth basses (MONO, SUB, FAT, REESE, SAW, ACID 303, FM BASS …) |
+| BASS | PICK BASS, DRIVE BASS, HEAVY BASS, 60S BASS, and synth basses (MONO, SUB, FAT, REESE, SAW, ACID 303, FM BASS …) |
 | KEYS | grand piano, Rhodes, Wurli, Clav, organs (ROCK ORGAN, DIRTY B3), MELLOTRON (a tape-replay flute: needs the sound pack), harpsichord (HARPSICHRD, HARPSI 8FT, HARPSI 4FT, LUTE STOP, BAROQUE PL) |
 | STR | strings and pads |
 | SYN | leads and brass, MOOG FUZZ |
@@ -197,7 +197,8 @@ Record with **REC** or write notes on the **NOTES** page (tap **SEQ**), as in SL
 
 The drum kits: **HEAVY KIT** (a fully editable kit based on realistic drum samples) and its shadings **DEEP**, **TIGHT**, **BRIGHT** and
 **DUST**; the synthesised kits **808**, **909**, **606**, **80S**, **VINTAGE**, **TRAP**, **INDUSTR**; your own kits
-(USR, SYN) as in SLOOP.
+(USR, SYN) as in SLOOP; and **60S KIT** (last in the list): HEAVY KIT as a sixties kit, smaller drums tuned up, darker
+cymbals that ring shorter, a top end like tape's. Its sounds' TUNE and DECAY work on top of its own.
 
 The 16 drum sounds: KICK, SNARE, GHOST, HAT, OPEN HAT, PEDAL, RIDE, BELL, HI TOM, MID TOM, FLOOR, CRASH, CRASH 2,
 CRASH 3, REV CRASH, DROP.

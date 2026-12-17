@@ -695,7 +695,7 @@ static const char *const BANK_KIND[] = {"GTR", "BASS", "KEYS", "STR", "SYN", "HY
 static const struct { uint8_t kind, e; const char *name; } BANK[] = {
     {BK_GTR, 4, "CLEAN GTR"}, {BK_GTR, 4, "PLEXI GTR"}, {BK_GTR, 4, "HI-GAIN"}, {BK_GTR, 4, "FUZZ GTR"},
     {BK_GTR, 4, "LEAD GTR"}, {BK_GTR, 4, "PALM MUTE"}, {BK_GTR, 4, "DI GUITAR"}, {BK_BASS, 4, "PICK BASS"},
-    {BK_BASS, 4, "DRIVE BASS"}, {BK_BASS, 4, "HEAVY BASS"}, {BK_BASS, 0, "MONO BASS"}, {BK_BASS, 0, "SUB BASS"},
+    {BK_BASS, 4, "DRIVE BASS"}, {BK_BASS, 4, "HEAVY BASS"}, {BK_BASS, 4, "60S BASS"}, {BK_BASS, 0, "MONO BASS"}, {BK_BASS, 0, "SUB BASS"},
     {BK_BASS, 6, "FAT BASS"}, {BK_BASS, 0, "REESE"}, {BK_BASS, 0, "SAW BASS"}, {BK_BASS, 0, "ACID 303"},
     {BK_BASS, ENGI_FM6, "ROUND BASS"}, {BK_BASS, 1, "BASS GTR"}, {BK_BASS, 2, "CZ BASS"}, {BK_BASS, 1, "FM BASS"},
     {BK_KEYS, 4, "GRAND PNO"}, {BK_KEYS, 4, "DUSTY PNO"}, {BK_KEYS, 1, "RHODES"}, {BK_KEYS, 1, "DX RHODES"},
