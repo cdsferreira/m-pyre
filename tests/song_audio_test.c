@@ -113,6 +113,40 @@ int main(int argc, char **argv)
                arrangement.entry[1].scene == 1 && arrangement.entry[1].bars == 3u);
         printf("song live: B on the bar (%u), SONG REC -> A 2 bars, B 3 bars PASS\n", jumped);
     }
+    {   /* a part empty and the same in every section is the player's: a section change, the start and the stop keep its
+         * sound and a held note; a part with notes follows the song; one that differs between the sections too */
+        uint32_t t, bar, j;
+        srec_done = 0;
+        for (j = 0; j < 2u; j++) {
+            proj_apply(&proj_slot[j], 1);
+            host_preset(&trk[0], 0, 4);
+            steps_clear(&trk[0]);
+            host_preset(&trk[2], j ? 1 : 3, 0);
+            steps_clear(&trk[2]);
+            capture(j);
+        }
+        memset(&proj_slot[2], 0, sizeof proj_slot[2] * 2u);
+        proj_apply(&proj_slot[0], 1);
+        arr_defaults(&arrangement);
+        arrangement.count = 2;
+        arrangement.entry[0] = (arr_entry_t){0, 1};
+        arrangement.entry[1] = (arr_entry_t){1, 1};
+        arrangement_enabled = 1;
+        trk[0].p[P_PEDAL] = 6;                                    /* (turned before PLAY) */
+        bar = 4u * 60u * FS / (uint32_t)song.g[G_BPM];
+        transport_req = 1;
+        for (t = 0; t < bar + bar / 2u; t += CTL) {
+            if (t >= bar / 2u && t < bar / 2u + CTL) trk[0].p[P_PDRV] = 44, trk_note_on(&trk[0], 40, 100);
+            mix_block(out, CTL);
+        }
+        for (j = k = 0; k < NVOICE; k++) j += trk[0].v[k].gate;
+        assert(arrangement_clock.index == 1u && j == 1u);       /* B plays, the note is still held */
+        assert(trk[0].p[P_PEDAL] == 6 && trk[0].p[P_PDRV] == 44 && trk[2].engine == 1);
+        trk_note_off(&trk[0], 40);
+        for (; t < bar * 2u + bar / 4u; t += CTL) mix_block(out, CTL);
+        assert(!song.playing && trk[0].p[P_PEDAL] == 6 && trk[0].p[P_PDRV] == 44);
+        printf("song audio: a part the song leaves empty stays the player's PASS\n");
+    }
     printf("song audio: 3 synth parts + drums, section at %u, stop at %u, no held sequencer notes PASS\n",at_change,at_stop);
     return 0;
 }

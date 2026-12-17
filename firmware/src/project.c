@@ -528,6 +528,7 @@ UI_SMALL static void proj_capture(project_t *p)        /* what is playing now, a
 /* a project's tracks (and its globals, all: a load; or only the drum level / reverb / delay: a song
  * section) into the working one, every value back inside its range. The audio ISR must not run
  * meanwhile (the song sections: called from it; a load: IRQ off) */
+static uint32_t proj_leave;                         /* parts proj_apply leaves as they are, a bit each (song_free_parts) */
 static void proj_apply(const project_t *p, int all)
 {
     uint32_t i, k;
@@ -547,6 +548,8 @@ static void proj_apply(const project_t *p, int all)
         track_t *t = &trk[k];
         const proj_trk_t *s = &p->t[k];
         uint32_t e = k < NPART ? s->engine % NENGINES : 0u;
+        if ((proj_leave >> k) & 1u)
+            continue;
         t->eng_req = (uint8_t)e;
         t->user = 0;                                    /* (no user preset slot is saved) */
         t->lk_n = 0;                                    /* (the locks in force: the values come from the project) */

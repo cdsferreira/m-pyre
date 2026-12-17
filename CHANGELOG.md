@@ -8,6 +8,10 @@
 - **PLEXI** replaces the CRNCH amp: the CLEAN amp's tone and cabinet pushed into a warm breakup; GAIN down, VOL down or
   a soft touch cleans it up. Projects that used CRNCH play it.
 - **Sounds:** PLEXI GTR and FUZZ GTR in the places of CRUNCH GTR and DJENT GTR.
+- **Jam songs** (`jams/`): six original drum and bass backing tracks in late-sixties styles, from a slow 12/8 blues to a
+  one-chord funk, to load with the editor and play over.
+- **A part the song leaves empty is yours:** with no notes on a track in any section (and the same sound in all), song
+  mode no longer reloads its sound or cuts its notes at a section change, the start or the stop.
 - **Fixed:** the OCT pedal switched while a key was down left its octave sounding.
 - **The china is gone** from the HEAVY KIT (15 KB of flash): its lane is CRASH 3, Crash 2 three semitones lower.
 
