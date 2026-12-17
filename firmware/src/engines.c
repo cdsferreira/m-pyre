@@ -54,7 +54,8 @@ static const engine_t ENG_NONE = {
      {"-", F_INT, 0, 0, 0, 0, 0}, {"-", F_INT, 0, 0, 0, 0, 0}, {"-", F_INT, 0, 0, 0, 0, 0}, {"-", F_INT, 0, 0, 0, 0, 0}},
     NONE_PRESETS, 1, -1, none_note_on, none_render, 0x8410, {P_LEVEL, P_ATK, P_DEC, P_REL},
 };
-#define ENG_FORMANT ENG_NONE
+#include "eng_harps.c"           /* M-PYRE: HARPS, the harpsichord, in FORMANT's slot */
+#define ENG_FORMANT ENG_HARPS
 #define ENG_GRAIN ENG_NONE
 #define ENG_PHYS ENG_NONE
 #endif

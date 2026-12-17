@@ -16,6 +16,7 @@ typedef struct {
 } smp_zone_t;
 #define SMP_LOOP_HELD 2u
 #define SMP_LOOP_MASK 3u
+#define SMP_ALT 0x40u            /* M-PYRE: a zone of the slot's second set (USR3: FLUTE after the palm mutes; tools/mpyre_slots.py) */
 #define SMP_DEEMPH 0x80u         /* M-PYRE: the zone is stored pre-emphasised, (x - 0.85 x[-1]) / 0.15 (tools/prep_mpyre.py):
                                   * sample_next undoes it, a one-pole low-pass of unity gain, which takes the ADPCM
                                   * decoder's noise (white, mostly up high) down ~10 dB with it. State: v->ph[2] */
@@ -52,7 +53,7 @@ static uint32_t pow2_q16(int32_t d16)
 #define SMP_USER_OFF(k) ((k) < 3u ? SMP_USER_BASE + (k) * SMP_USER_SIZE : SMP_USER4_BASE)
 #define SMP_USER_DATA 512u
 #define SMP_USER_MAGIC 0x504D5346u                  /* "FSMP" */
-#define SMP_NALL (SMP_NSETS + SMP_USER_SLOTS)
+#define SMP_NALL (SMP_NSETS + SMP_USER_SLOTS + 1u)   /* M-PYRE: + FLUTE (USR3's SMP_ALT zones) */
 typedef struct {
     uint32_t magic;
     uint16_t version;
@@ -65,8 +66,9 @@ static smp_zone_t usr_zone[SMP_USER_SLOTS][16];     /* RAM copy, off rebased ont
 static uint8_t usr_nz[SMP_USER_SLOTS];
 /* M-PYRE: the four slots hold the sound pack (tools/mpyre_slots.py): GUITAR over USR1 + USR2 (one set: a note finds
  * its zone in either), the palm mutes in USR3, the bass in USR4 */
-static const char *const SMP_ALL_NAMES[SMP_NALL] = {SMP_SET_NAMES_INIT, "GTR", "GTR", "PALM", "BASS"};   /* (5 characters a value) */
+static const char *const SMP_ALL_NAMES[SMP_NALL] = {SMP_SET_NAMES_INIT, "GTR", "GTR", "PALM", "BASS", "FLUTE"};   /* (5 characters a value) */
 #define SMP_GTR SMP_NSETS                           /* the SET of the guitar (USR1 + USR2) */
+#define SMP_FLUTE (SMP_NSETS + SMP_USER_SLOTS)      /* M-PYRE: the SET of the tape flute (USR3's SMP_ALT zones) */
 
 #ifndef SMP_USER_XIP                                /* host tests: a RAM image of the slots */
 #define SMP_USER_XIP(k) fm1_xip_ptr(SMP_USER_OFF((uint32_t)(k)))
@@ -163,14 +165,17 @@ static void sample_note_on(track_t *t, voice_t *v)
                 zi = set->z0 + i;
         v->s[4] = (int32_t)(zi == 0xFFFFu ? set->z0 : zi);
     } else {                                        /* user slot: silent if empty */
-        uint32_t k = si - SMP_NSETS, k1 = k, j;
+        uint32_t k = si - SMP_NSETS, k1 = k, j, alt = si == SMP_FLUTE ? SMP_ALT : 0;
+        if (alt)                                    /* FLUTE: USR3's second set */
+            k = k1 = 2;
         if (k <= 1u)                                /* GUITAR: USR1 and USR2 together */
             k = 0, k1 = 1;
         if (k1 == 1u && t->p[P_PALM] && usr_nz[2])   /* M-PYRE PALM: the guitar's palm mutes (USR3) instead */
             k = k1 = 2;
         for (j = k; j <= k1; j++)
             for (i = 0; i < usr_nz[j]; i++)
-                if (v->note >= usr_zone[j][i].lo && v->note <= usr_zone[j][i].hi)
+                if (v->note >= usr_zone[j][i].lo && v->note <= usr_zone[j][i].hi &&
+                    (usr_zone[j][i].looped & SMP_ALT) == alt)
                     zi = 0x8000u | j << 5 | i;
         v->s[4] = (int32_t)(zi == 0xFFFFu ? 0 : zi);
     }
@@ -185,17 +190,59 @@ static void sample_note_on(track_t *t, voice_t *v)
     v->s[7] = 0;                 /* lo-pass state */
 }
 
-static void sample_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const vmod_t *m)
+/* M-PYRE TAPE (0 off .. 127): a tape-replay keyboard's pitch and its tape. Each key has its own tape and capstan: a
+ * pitch a little off (up to +-9 cents), its own slow wow (0.45 .. 0.9 Hz, up to +-6 cents) and flutter (6 .. 9 Hz,
+ * +-1.5 cents), a start that comes up to speed (from ~12 cents flat, ~50 ms), and 8 s of tape: then the note fades
+ * out (0.25 s) and stops, held or not. All from the note's own numbers (its age, its key): no draw from rng().
+ * Returns the fine pitch (1/4096 semitone ~0.42 cent units) << 16 | the tape's gain (Q15, <= 0: the tape ran out) */
+#define SMP_TAPE_END 10982u      /* 8 s in control ticks (32 samples) */
+#define SMP_TAPE_FADE 344u       /* 0.25 s */
+__attribute__((noinline)) static int32_t sample_tape(int32_t tape, const voice_t *v)
 {
+    uint32_t h = (v->age * 2654435761u) ^ (v->note * 40503u), vt = v->vt, wph, fph;
+    int32_t c, g = 32767;
+    h ^= h >> 15;
+    h *= 2246822519u;
+    h ^= h >> 13;
+    wph = (h << 7) + vt * ((45u + (h >> 8 & 63u) * 3u / 4u) * 31168u);   /* wow: 0.45 .. 0.9 Hz */
+    fph = (h << 19) + vt * ((600u + (h >> 14 & 255u) * 300u / 256u) * 31168u);   /* flutter: 6 .. 9 Hz */
+    c = ((int32_t)(h >> 24) - 128) * 21 / 128          /* the key's own pitch: +-9 cents (2.37 units a cent) */
+        + (sine_i(wph) >> 8) * 14 / 128                    /* wow: +-6 cents */
+        + (sine_i(fph) >> 8) * 7 / 256;                    /* flutter: +-1.5 cents */
+    if (vt < 70u)                                          /* up to speed: from 12 cents flat, in ~50 ms */
+        c -= (int32_t)((70u - vt) * (70u - vt)) * 28 / 4900;
+    c = c * tape / 127;
+    if (vt >= SMP_TAPE_END)
+        g = vt >= SMP_TAPE_END + SMP_TAPE_FADE ? 0 : (int32_t)(SMP_TAPE_END + SMP_TAPE_FADE - vt) * 95;
+    return (int32_t)((uint32_t)c << 16) | (g & 0xFFFF);
+}
+
+static void sample_render(track_t *t, voice_t *v, int32_t *out, uint32_t n, const vmod_t *m0)
+{
+    vmod_t mt;                                        /* (TAPE: its fade folded into the block's amplitude ramp) */
+    const vmod_t *m = m0;
     const int16_t *p = t->p;
     const smp_zone_t *z = smp_zone((uint32_t)v->s[4]);
     uint32_t i, frac = v->ph[1];
     int32_t d16 = clamp(m->pitch16 + p[P_E1] * 16 - z->root16, -1536, 576);   /* <= 3 octaves up: bounded decode load */
     uint32_t r = pow2_q16(d16), stepq = (uint32_t)(((uint64_t)r * z->rate) >> 16);   /* Q16 samples per output
                                                        * (M-PYRE: in 64 bits; (r >> 8) * (rate >> 8) was up to 5 cents flat) */
-    if (m->fine)                                      /* M-PYRE: the fraction below 1/16 semitone too (a smooth bend,
+    int32_t fine = m->fine;
+    if (p[P_E5]) {                                    /* M-PYRE TAPE */
+        int32_t tp = sample_tape(p[P_E5], v), tg = (int16_t)tp;
+        fine += tp >> 16;
+        if (tg <= 0)                                  /* the tape ran out: as a one-shot's end (below) */
+            v->s[6] = 1;
+        else if (tg < 32767) {
+            mt = *m0;
+            mt.amp0 = mulq15(mt.amp0, tg);
+            mt.amp1 = mulq15(mt.amp1, tg);
+            m = &mt;
+        }
+    }
+    if (fine)                                         /* M-PYRE: the fraction below 1/16 semitone too (a smooth bend,
                                                        * the vibrato, fine tune), as the other engines take it in inc */
-        stepq += (uint32_t)((int32_t)(stepq >> 12) * m->fine);
+        stepq += (uint32_t)((int32_t)(stepq >> 12) * fine);
     int32_t bits = p[P_E2], lp = 4000 + ((clamp((p[P_E4] << 8) + m->cutoff, 0, 127 << 8) * 28767) >> 15);
     if (v->s[5])                                      /* M-PYRE PALM: darker the more it is turned up */
         lp = mulq15(lp, 32767 - v->s[5] * 180);
@@ -241,7 +288,7 @@ static const engine_t ENG_SAMPLE = {
         {"BITS", F_INT, 0, 127, 0, 0, 0},
         {"LOOP", F_ENUM, 0, 1, 1, N_ONOFF_E, 0},
         {"CUT", F_INT, 0, 127, 127, 0, 0},
-        {"-", F_INT, 0, 0, 0, 0, 0},
+        {"TAPE", F_PCT, 0, 127, 0, 0, 0},     /* M-PYRE: was "-" (0: off, as before) */
         {"DRV", F_PCT, 0, 127, 0, 0, 0},
         {"-", F_INT, 0, 0, 0, 0, 0},
     },

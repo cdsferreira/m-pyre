@@ -67,7 +67,7 @@ PRESETS lists the sounds by group:
 | --- | --- |
 | GTR | CLEAN GTR, PLEXI GTR, HI-GAIN, FUZZ GTR, LEAD GTR, PALM MUTE, DI GUITAR |
 | BASS | PICK BASS, DRIVE BASS, HEAVY BASS, and synth basses (MONO, SUB, FAT, REESE, SAW, ACID 303, FM BASS …) |
-| KEYS | grand piano, Rhodes, Wurli, Clav, organs (ROCK ORGAN, DIRTY B3), MELLOTRON |
+| KEYS | grand piano, Rhodes, Wurli, Clav, organs (ROCK ORGAN, DIRTY B3), MELLOTRON (a tape-replay flute: needs the sound pack), harpsichord (HARPSICHRD, HARPSI 8FT, HARPSI 4FT, LUTE STOP, BAROQUE PL) |
 | STR | strings and pads |
 | SYN | leads and brass, MOOG FUZZ |
 | HYBR | the HYBRID voice: MOOG BASS, MOOG LEAD, LADDER PAD and more |

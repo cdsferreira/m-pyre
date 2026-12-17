@@ -67,10 +67,10 @@ SET_PRESETS = {
 EXTRA_PRESETS = [
     ("PIANO", "DUSTY PNO", [0, 0, 34, 0, 96, 0, 24, 0], (0, 98, 0, 52), 0, (0, 8, 10, 22), ()),
     ("PIANO", "LOFI KEYS", [0, 0, 45, 0, 78, 0, 30, 0], (0, 108, 0, 60), 0, (0, 30, 18, 34), ("P_LD_PIT", 1, "P_LRATE", 38)),
-    # M-PYRE: the strings as a pad, and a tape-replay keyboard (slow wobble, a little grit)
+    # M-PYRE: the strings as a pad, and a tape-replay keyboard: the flute of the sound pack (USR3, SET FLUTE) through
+    # TAPE (each key its own tape: pitch, wow, flutter, 8 s), a little darker and driven, as a replay head and amp
     ("STRGS", "STRINGS", [0, 0, 0, 0, 120, 0, 0, 0], (40, 127, 127, 50), 0, (0, 20, 0, 40), ()),
-    ("STRGS", "MELLOTRON", [0, 0, 30, 0, 96, 0, 18, 0], (12, 127, 120, 34), 0, (0, 16, 0, 36),
-     ("P_LD_PIT", 2, "P_LRATE", 52, "P_LFADE", 30)),
+    ("FLUTE", "MELLOTRON", [0, 0, 0, 0, 98, 96, 22, 0], (10, 127, 127, 28), 0, (0, 0, 0, 34), ()),
     # M-PYRE: the sound pack (the user slots, SLOT_SETS): the guitar through its amps, the palm mutes, the bass (dry:
     # no reverb, no delay - the player adds them). The rhythm guitar an octave down (the keys F3 .. F5 play F2 .. F4:
     # the low strings), the lead where the keys are, the bass an octave under the guitar (TRN -24)
@@ -463,7 +463,8 @@ class Builder:
             else:
                 a, d, s_, r = ENV[k]
                 L.append(f'    {{"{name}", {{{i}, 0, 0, {0 if k == "kit" else 1}, 127, 0, 0, 0}}, {{{a}, {d}, {s_}, {r}}}, 0, 0}},')
-        slot_sets = {"GUITAR": len(named), "PALM": len(named) + 2, "BASSL": len(named) + 3}   # eng_sample.c SMP_ALL_NAMES
+        slot_sets = {"GUITAR": len(named), "PALM": len(named) + 2, "BASSL": len(named) + 3,
+                     "FLUTE": len(named) + 4}   # eng_sample.c SMP_ALL_NAMES (FLUTE: SMP_FLUTE)
         for setname, *rest in EXTRA_PRESETS:
             i = next((j for j, (n, _, _) in enumerate(named) if n == setname), slot_sets.get(setname))
             if i is not None:

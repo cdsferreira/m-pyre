@@ -1,6 +1,8 @@
 # SLOOP host CPU baseline (tests/regress.c): cost per sample, per mille of the idle + drums mix
 # (cpu/mix/idle_drums = 1000), cc -O2; instructions counted on the host that wrote it. The check allows +25 %
 # (instructions) or +35 % (timed). Rewritten by BUDGET_UPDATE=1.
+# M-PYRE: HARPS (the harpsichord, in FORMANT's slot) added by hand; cpu/mix/3parts_full_drums 2008 -> 2604: its third
+# part (engine 5, 4 notes) was the silent stand-in, now it plays HARPS
 cpu/ANALOG/00_808_BOOM 1964
 cpu/ANALOG/01_808_DIRTY 1894
 cpu/ANALOG/02_SUB_BASS 1986
@@ -101,6 +103,11 @@ cpu/WHEEL/04_HOUSE_ORGN 2234
 cpu/WHEEL/05_ROCK_ORGAN 2189
 cpu/WHEEL/06_CHAPEL 1635
 cpu/WHEEL/07_REGGAE_ORG 1626
+cpu/HARPS/00_HARPSICHRD 1894
+cpu/HARPS/01_HARPSI_8FT 1627
+cpu/HARPS/02_HARPSI_4FT 1627
+cpu/HARPS/03_LUTE_STOP 1431
+cpu/HARPS/04_BAROQUE_PL 1900
 cpu/FM6/00_TINE_EP 2091
 cpu/FM6/01_GLASS_BELL 2108
 cpu/FM6/02_ROUND_BASS 1815
@@ -140,4 +147,4 @@ cpu/mix/3parts_heavy_now_drums 2535
 cpu/mix/3parts_phys_noise_drums 2533
 cpu/mix/idle 658
 cpu/mix/idle_drums 1000
-cpu/mix/3parts_full_drums 2008
+cpu/mix/3parts_full_drums 2604

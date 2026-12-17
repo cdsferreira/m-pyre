@@ -7,7 +7,8 @@
 
   USR1  GUITAR   the DI guitar, A1 .. G3 (6 notes)    \\ one set, GUITAR (eng_sample.c SMP_GTR): the zones of
   USR2  GUITAR2  the DI guitar, B3 .. A5 (5 notes)    /  both slots, their key ranges split over all 11 notes
-  USR3  PALM     the palm mutes, A1 .. D4 (8 notes)
+  USR3  PALM     the palm mutes, A1 .. D4 (8 notes), then the tape-replay flute, C4 C5 C6 (3 notes, SMP_ALT: the
+                 set FLUTE; tools/prep_mtron.py -> flute.json)
   USR4  BASS     the bass, B0 .. C4 (8 notes)
 
 A slot is eng_sample.c's smp_user_hdr_t (magic, version 1, zones as smp_zone_t: offsets into the slot's data) and IMA
@@ -27,6 +28,7 @@ from sampleio import SLOT_DATA_OFF, SLOT_HDR_LEN, SLOT_MAX_DATA, SLOT_RATE, SLOT
 
 SRC = Path(__file__).resolve().parents[1]
 SMP_DEEMPH = 0x80
+SMP_ALT = 0x40                   # eng_sample.c: a zone of the slot's second set (USR3: FLUTE)
 
 
 def slot(name, zones):
@@ -41,7 +43,7 @@ def slot(name, zones):
         data += adp
         if len(data) & 1:
             data.append(0)
-        flags = (1 if z["loop"] else 0) | (SMP_DEEMPH if z["deemph"] else 0)
+        flags = (1 if z["loop"] else 0) | (SMP_DEEMPH if z["deemph"] else 0) | (SMP_ALT if z.get("alt") else 0)
         zb += struct.pack("<5I2h4B", off, len(s), ls, le, rate, z["root"] * 16, st[0], st[1], z["lo"], z["hi"], flags)
     if len(data) > SLOT_MAX_DATA:
         raise SystemExit(f"mpyre_slots: {name}: {len(data)} B of ADPCM, a slot holds {SLOT_MAX_DATA} B")
@@ -64,7 +66,11 @@ def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else SRC / "build" / "mpyre"
     js = json.loads((out / "sets.json").read_text())
     gtr = load_set(js, "GUITAR")
-    slots = [("GUITAR", gtr[:6]), ("GUITAR2", gtr[6:]), ("PALM", load_set(js, "PALM")), ("BASS", load_set(js, "BASS"))]
+    fl = json.loads((out / "flute.json").read_text())
+    for z in fl:
+        raw = base64.b64decode(z["pcm"])
+        z["pcm"] = list(struct.unpack(f"<{len(raw) // 2}h", raw))
+    slots = [("GUITAR", gtr[:6]), ("GUITAR2", gtr[6:]), ("PALM", load_set(js, "PALM") + fl), ("BASS", load_set(js, "BASS"))]
     pack = bytearray()
     for k, (name, zones) in enumerate(slots, 1):
         hdr, data = slot(name, zones)

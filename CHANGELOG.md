@@ -12,6 +12,13 @@
   one-chord funk, to load with the editor and play over.
 - **A part the song leaves empty is yours:** with no notes on a track in any section (and the same sound in all), song
   mode no longer reloads its sound or cuts its notes at a section change, the start or the stop.
+- **Harpsichord:** HARPS, a new engine (in the old VOICE slot): plucked strings, an 8' and a 4' choir, the quill's
+  pluck and its tick on the way back, dampers, a soundboard. Presets HARPSICHRD, HARPSI 8FT, HARPSI 4FT, LUTE STOP and
+  BAROQUE PL (KEYS). Up to 6 notes.
+- **MELLOTRON** is now a tape-replay flute: a real flute recording (VSCO-2 CE, CC0) in the sound pack (after the palm
+  mutes) played through TAPE, a new knob of the SAMPLE engine: each key its own tape (a little off pitch, its own wow
+  and flutter, a start that comes up to speed) and 8 seconds of tape. Install the new sound pack for it; the SAMPLE
+  engine's SET has a new value, FLUTE.
 - **Fixed:** the OCT pedal switched while a key was down left its octave sounding.
 - **The china is gone** from the HEAVY KIT (15 KB of flash): its lane is CRASH 3, Crash 2 three semitones lower.
 

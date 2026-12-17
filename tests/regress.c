@@ -522,12 +522,13 @@ static void midi_pkt(uint32_t st, uint32_t d1, uint32_t d2)   /* as usb.c: the q
 
 /* the shared budget: 3 POLY parts (ANALOG, DIGITAL, VOICE) play random notes on and off for 6 s, up to
  * 8 held each; after every block: at most 8 part voices sounding, none still fading after KILL_BLOCKS
- * (a stolen voice fades out), the VOICE part at most 4; then all off: every voice free */
+ * (a stolen voice fades out), the VOICE part at most 4 (M-PYRE: HARPS in its slot, 6: its poly); then all off: every
+ * voice free */
 static int chk_budget(char *msg, uint32_t n)
 {
     static const uint8_t E[3] = {0, 1, 5};
     uint8_t held[NPART][128] = {{0}};
-    uint32_t p, k, worst = 0, vworst = 0, fading = 0, kills0 = voice_kills;
+    uint32_t p, k, worst = 0, vworst = 0, fading = 0, kills0 = voice_kills, cap = ENGINES[E[2]]->poly;
     host_tracks_init();
     for (p = 0; p < NPART; p++) {
         host_preset(&trk[p], E[p], 1);
@@ -567,10 +568,10 @@ static int chk_budget(char *msg, uint32_t n)
                 trk_note_off(&trk[p], k);
     rel_at = fpos;
     finish();
-    snprintf(msg, n, "3 POLY parts, random notes: at most %u voices active (budget %u), VOICE part at most %u (cap 4), "
+    snprintf(msg, n, "3 POLY parts, random notes: at most %u voices active (budget %u), %s part at most %u (cap %u), "
              "%u voices taken, %u still fading after their KILL_BLOCKS, all free %.2f s after the note-offs",
-             worst, NVOICE, vworst, voice_kills - kills0, fading, R.free_s);
-    return worst <= NVOICE && vworst <= 4u && !fading && R.free_s >= 0 && voice_kills > kills0;
+             worst, NVOICE, ENGINES[E[2]]->name, vworst, cap, voice_kills - kills0, fading, R.free_s);
+    return worst <= NVOICE && vworst <= cap && !fading && R.free_s >= 0 && voice_kills > kills0;
 }
 
 /* a stolen voice fades: plain sines (filter open, no sends) on 3 parts; part 1 holds 7 notes, part 2 one,
@@ -656,10 +657,11 @@ static int chk_keep_mono(char *m, uint32_t n) { return chk_keep(m, n, V_MONO); }
 static int chk_keep_legato(char *m, uint32_t n) { return chk_keep(m, n, V_LEGATO); }
 static int chk_keep_unison(char *m, uint32_t n) { return chk_keep(m, n, V_UNISON); }
 
-/* the VOICE engine's cap: 8 keys in POLY and in UNISON (alone: the budget does not limit it) */
+/* the VOICE engine's cap: 8 keys in POLY and in UNISON (alone: the budget does not limit it). M-PYRE: HARPS in its
+ * slot, cap 6 (its string slots) */
 static int chk_voice_cap(char *msg, uint32_t n)
 {
-    uint32_t mode, k, i, most[2] = {0, 0};
+    uint32_t mode, k, i, most[2] = {0, 0}, cap = ENGINES[5]->poly;
     for (mode = 0; mode < 2u; mode++) {
         track_t *t = &trk[0];
         host_tracks_init();
@@ -682,9 +684,9 @@ static int chk_voice_cap(char *msg, uint32_t n)
         if (!parts_free())
             most[mode] = 99;
     }
-    snprintf(msg, n, "VOICE engine, 8 keys: at most %u voices in POLY, %u in UNISON (cap 4); freed after release",
-             most[0], most[1]);
-    return most[0] == 4u && most[1] == 4u;
+    snprintf(msg, n, "%s engine, 8 keys: at most %u voices in POLY, %u in UNISON (cap %u); freed after release",
+             ENGINES[5]->name, most[0], most[1], cap);
+    return most[0] == cap && most[1] == cap;
 }
 
 /* no hanging notes: 6 s of random MIDI note-ons / offs on channels 1, 2, 3 (the parts), 10 (drums), 5 and
@@ -895,9 +897,7 @@ int main(int argc, char **argv)
     add(J_CHECK, "voices: MONO keeps its note")->check = chk_keep_mono;
     add(J_CHECK, "voices: LEGATO keeps its note")->check = chk_keep_legato;
     add(J_CHECK, "voices: UNISON keeps its note")->check = chk_keep_unison;
-#if !MPYRE_LEAN                                   /* (M-PYRE: no VOICE engine) */
-    add(J_CHECK, "voices: VOICE engine cap")->check = chk_voice_cap;
-#endif
+    add(J_CHECK, "voices: VOICE engine cap")->check = chk_voice_cap;   /* (M-PYRE: HARPS in its slot) */
     add(J_CHECK, "routing: no hanging notes")->check = chk_hang;
     run_jobs(J, nj, jobs_at_once);
 

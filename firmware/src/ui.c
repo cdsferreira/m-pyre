@@ -701,6 +701,8 @@ static const struct { uint8_t kind, e; const char *name; } BANK[] = {
     {BK_KEYS, 4, "GRAND PNO"}, {BK_KEYS, 4, "DUSTY PNO"}, {BK_KEYS, 1, "RHODES"}, {BK_KEYS, 1, "DX RHODES"},
     {BK_KEYS, ENGI_FM6, "TINE EP"}, {BK_KEYS, 1, "WURLI"}, {BK_KEYS, 1, "CLAV"}, {BK_KEYS, 1, "FM GRAND"},
     {BK_KEYS, 7, "ROCK ORGAN"}, {BK_KEYS, 7, "DIRTY B3"}, {BK_KEYS, 7, "CHAPEL"}, {BK_KEYS, 4, "MELLOTRON"},
+    {BK_KEYS, 5, "HARPSICHRD"}, {BK_KEYS, 5, "HARPSI 8FT"}, {BK_KEYS, 5, "HARPSI 4FT"}, {BK_KEYS, 5, "LUTE STOP"},
+    {BK_KEYS, 5, "BAROQUE PL"},   /* M-PYRE: HARPS, the harpsichord (eng_harps.c, in FORMANT's slot) */
     {BK_STR, 4, "STRINGS"}, {BK_STR, 6, "ENSEMBLE"}, {BK_STR, 0, "DARK STR"}, {BK_STR, 2, "CZ STRING"},
     {BK_STR, 4, "STRING STB"}, {BK_STR, 0, "WARM PAD"}, {BK_STR, 6, "SAW PAD"}, {BK_STR, 0, "ATMOS PAD"},
     {BK_STR, 6, "PULSE PAD"}, {BK_STR, 1, "GLASS PAD"}, {BK_STR, ENGI_FM6, "SOFT PAD"}, {BK_STR, 2, "CZ PAD"},

@@ -18,6 +18,7 @@ import sys
 FUNCS = ["analog_render", "digital_render", "phase_render", "lofi_render", "sample_render",
          "trio_render", "trio_pass", "drawbar_render", "drawbar_block",
          "cab_run", "slicer_track",   # (M-PYRE: no FORMANT / GRAIN; the cabinet FIR)
+         "harps_render",              # (M-PYRE: HARPS, the harpsichord, in FORMANT's slot)
          "drums_mix",
          "fm6_op_run", "fm6_op_fb", "fm6_render",     # FM6 (SLOOP 2.4): the operator loops (noinline), the voice
          "fm1_alnk0_irq"]
